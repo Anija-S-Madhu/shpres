@@ -86,6 +86,20 @@ class Config:
         os.getenv("PRIORITY_VULN_MIN_RANK_RATIO", "0.0")
     )
 
+    # Routing / travel time heuristic settings (estimates, not live navigation).
+    ROUTING_DETOUR_FACTOR: float = float(os.getenv("ROUTING_DETOUR_FACTOR", "1.3"))
+    ROUTING_AVG_SPEED_KMH: float = float(os.getenv("ROUTING_AVG_SPEED_KMH", "20.0"))
+    ROUTING_DEFAULT_DEPOT_LAT: float = float(
+        os.getenv("ROUTING_DEFAULT_DEPOT_LAT", "28.6139")
+    )
+    ROUTING_DEFAULT_DEPOT_LON: float = float(
+        os.getenv("ROUTING_DEFAULT_DEPOT_LON", "77.2090")
+    )
+    DISPATCH_PLAN_PATH: str = os.getenv(
+        "DISPATCH_PLAN_PATH", str(BASE_DIR / "data" / "dispatch_plan.json")
+    )
+    DATA_DIR: str = os.getenv("DATA_DIR", str(BASE_DIR / "data" / "synthetic"))
+
 
 class DevelopmentConfig(Config):
     """Local development configuration."""
