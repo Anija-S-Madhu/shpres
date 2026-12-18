@@ -1,0 +1,42 @@
+[
+  {
+    "team_id": "tm_north_1",
+    "team_name": "North Outreach Alpha",
+    "capacity": 12,
+    "status": "available",
+    "assigned_hotspot": null,
+    "is_synthetic": true
+  },
+  {
+    "team_id": "tm_central_1",
+    "team_name": "Central Outreach Bravo",
+    "capacity": 10,
+    "status": "assigned",
+    "assigned_hotspot": "zone_old_delhi_station",
+    "is_synthetic": true
+  },
+  {
+    "team_id": "tm_east_1",
+    "team_name": "East Outreach Charlie",
+    "capacity": 15,
+    "status": "available",
+    "assigned_hotspot": null,
+    "is_synthetic": true
+  },
+  {
+    "team_id": "tm_south_1",
+    "team_name": "South Outreach Delta",
+    "capacity": 8,
+    "status": "assigned",
+    "assigned_hotspot": "zone_nizamuddin",
+    "is_synthetic": true
+  },
+  {
+    "team_id": "tm_reserve_1",
+    "team_name": "Reserve Outreach Echo",
+    "capacity": 10,
+    "status": "offline",
+    "assigned_hotspot": null,
+    "is_synthetic": true
+  }
+]

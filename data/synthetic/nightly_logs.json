@@ -1,0 +1,2402 @@
+[
+  {
+    "log_id": "log_0001",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-18",
+    "cold_severity": 0.251,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0002",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-18",
+    "cold_severity": 0.272,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0003",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-18",
+    "cold_severity": 0.264,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0004",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-18",
+    "cold_severity": 0.201,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0005",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-18",
+    "cold_severity": 0.295,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0006",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-18",
+    "cold_severity": 0.258,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0007",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-18",
+    "cold_severity": 0.221,
+    "predicted_people": null,
+    "actual_people": 10,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0008",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-18",
+    "cold_severity": 0.184,
+    "predicted_people": null,
+    "actual_people": 8,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0009",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-19",
+    "cold_severity": 0.334,
+    "predicted_people": null,
+    "actual_people": 13,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0010",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-19",
+    "cold_severity": 0.391,
+    "predicted_people": null,
+    "actual_people": 28,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0011",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-19",
+    "cold_severity": 0.397,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0012",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-19",
+    "cold_severity": 0.407,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0013",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-19",
+    "cold_severity": 0.378,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0014",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-19",
+    "cold_severity": 0.455,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0015",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-19",
+    "cold_severity": 0.377,
+    "predicted_people": null,
+    "actual_people": 13,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0016",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-19",
+    "cold_severity": 0.443,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0017",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-20",
+    "cold_severity": 0.369,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0018",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-20",
+    "cold_severity": 0.292,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0019",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-20",
+    "cold_severity": 0.343,
+    "predicted_people": null,
+    "actual_people": 29,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0020",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-20",
+    "cold_severity": 0.324,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0021",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-20",
+    "cold_severity": 0.358,
+    "predicted_people": null,
+    "actual_people": 5,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0022",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-20",
+    "cold_severity": 0.437,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0023",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-20",
+    "cold_severity": 0.331,
+    "predicted_people": null,
+    "actual_people": 8,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0024",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-20",
+    "cold_severity": 0.378,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0025",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-21",
+    "cold_severity": 0.2,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0026",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-21",
+    "cold_severity": 0.202,
+    "predicted_people": null,
+    "actual_people": 26,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0027",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-21",
+    "cold_severity": 0.296,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0028",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-21",
+    "cold_severity": 0.195,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0029",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-21",
+    "cold_severity": 0.171,
+    "predicted_people": null,
+    "actual_people": 9,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0030",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-21",
+    "cold_severity": 0.175,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0031",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-21",
+    "cold_severity": 0.178,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0032",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-21",
+    "cold_severity": 0.239,
+    "predicted_people": null,
+    "actual_people": 8,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0033",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-22",
+    "cold_severity": 0.203,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0034",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-22",
+    "cold_severity": 0.218,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0035",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-22",
+    "cold_severity": 0.187,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0036",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-22",
+    "cold_severity": 0.245,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0037",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-22",
+    "cold_severity": 0.2,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0038",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-22",
+    "cold_severity": 0.211,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0039",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-22",
+    "cold_severity": 0.241,
+    "predicted_people": null,
+    "actual_people": 14,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0040",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-22",
+    "cold_severity": 0.203,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0041",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-23",
+    "cold_severity": 0.574,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0042",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-23",
+    "cold_severity": 0.472,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0043",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-23",
+    "cold_severity": 0.497,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0044",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-23",
+    "cold_severity": 0.509,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0045",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-23",
+    "cold_severity": 0.513,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0046",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-23",
+    "cold_severity": 0.395,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0047",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-23",
+    "cold_severity": 0.604,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0048",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-23",
+    "cold_severity": 0.522,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0049",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-24",
+    "cold_severity": 0.165,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0050",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-24",
+    "cold_severity": 0.22,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0051",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-24",
+    "cold_severity": 0.21,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0052",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-24",
+    "cold_severity": 0.144,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0053",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-24",
+    "cold_severity": 0.122,
+    "predicted_people": null,
+    "actual_people": 14,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0054",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-24",
+    "cold_severity": 0.059,
+    "predicted_people": null,
+    "actual_people": 9,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0055",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-24",
+    "cold_severity": 0.174,
+    "predicted_people": null,
+    "actual_people": 14,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0056",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-24",
+    "cold_severity": 0.184,
+    "predicted_people": null,
+    "actual_people": 7,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0057",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-25",
+    "cold_severity": 0.344,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0058",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-25",
+    "cold_severity": 0.388,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0059",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-25",
+    "cold_severity": 0.386,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0060",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-25",
+    "cold_severity": 0.344,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0061",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-25",
+    "cold_severity": 0.437,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0062",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-25",
+    "cold_severity": 0.36,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0063",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-25",
+    "cold_severity": 0.351,
+    "predicted_people": null,
+    "actual_people": 13,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0064",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-25",
+    "cold_severity": 0.34,
+    "predicted_people": null,
+    "actual_people": 10,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0065",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-26",
+    "cold_severity": 0.494,
+    "predicted_people": null,
+    "actual_people": 13,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0066",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-26",
+    "cold_severity": 0.559,
+    "predicted_people": null,
+    "actual_people": 29,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0067",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-26",
+    "cold_severity": 0.444,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0068",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-26",
+    "cold_severity": 0.416,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0069",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-26",
+    "cold_severity": 0.482,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0070",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-26",
+    "cold_severity": 0.441,
+    "predicted_people": null,
+    "actual_people": 28,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0071",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-26",
+    "cold_severity": 0.523,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0072",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-26",
+    "cold_severity": 0.392,
+    "predicted_people": null,
+    "actual_people": 10,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0073",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-27",
+    "cold_severity": 0.342,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0074",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-27",
+    "cold_severity": 0.246,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0075",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-27",
+    "cold_severity": 0.311,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0076",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-27",
+    "cold_severity": 0.348,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0077",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-27",
+    "cold_severity": 0.34,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0078",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-27",
+    "cold_severity": 0.372,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0079",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-27",
+    "cold_severity": 0.32,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0080",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-27",
+    "cold_severity": 0.361,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0081",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-28",
+    "cold_severity": 0.446,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0082",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-28",
+    "cold_severity": 0.398,
+    "predicted_people": null,
+    "actual_people": 28,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0083",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-28",
+    "cold_severity": 0.341,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0084",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-28",
+    "cold_severity": 0.354,
+    "predicted_people": null,
+    "actual_people": 14,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0085",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-28",
+    "cold_severity": 0.412,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0086",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-28",
+    "cold_severity": 0.338,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0087",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-28",
+    "cold_severity": 0.4,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0088",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-28",
+    "cold_severity": 0.395,
+    "predicted_people": null,
+    "actual_people": 14,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0089",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-29",
+    "cold_severity": 0.509,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0090",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-29",
+    "cold_severity": 0.472,
+    "predicted_people": null,
+    "actual_people": 32,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0091",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-29",
+    "cold_severity": 0.557,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0092",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-29",
+    "cold_severity": 0.577,
+    "predicted_people": null,
+    "actual_people": 32,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0093",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-29",
+    "cold_severity": 0.592,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0094",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-29",
+    "cold_severity": 0.463,
+    "predicted_people": null,
+    "actual_people": 28,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0095",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-29",
+    "cold_severity": 0.38,
+    "predicted_people": null,
+    "actual_people": 13,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0096",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-29",
+    "cold_severity": 0.504,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0097",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-11-30",
+    "cold_severity": 0.42,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0098",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-11-30",
+    "cold_severity": 0.461,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0099",
+    "zone_id": "zone_isbt",
+    "date": "2026-11-30",
+    "cold_severity": 0.367,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0100",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-11-30",
+    "cold_severity": 0.531,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0101",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-11-30",
+    "cold_severity": 0.566,
+    "predicted_people": null,
+    "actual_people": 22,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0102",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-11-30",
+    "cold_severity": 0.473,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0103",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-11-30",
+    "cold_severity": 0.509,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0104",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-11-30",
+    "cold_severity": 0.487,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0105",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-01",
+    "cold_severity": 0.591,
+    "predicted_people": null,
+    "actual_people": 26,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0106",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-01",
+    "cold_severity": 0.552,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0107",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-01",
+    "cold_severity": 0.478,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0108",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-01",
+    "cold_severity": 0.552,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0109",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-01",
+    "cold_severity": 0.441,
+    "predicted_people": null,
+    "actual_people": 13,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0110",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-01",
+    "cold_severity": 0.564,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0111",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-01",
+    "cold_severity": 0.467,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0112",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-01",
+    "cold_severity": 0.558,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0113",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-02",
+    "cold_severity": 0.732,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0114",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-02",
+    "cold_severity": 0.749,
+    "predicted_people": null,
+    "actual_people": 29,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0115",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-02",
+    "cold_severity": 0.678,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0116",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-02",
+    "cold_severity": 0.675,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0117",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-02",
+    "cold_severity": 0.715,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0118",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-02",
+    "cold_severity": 0.778,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0119",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-02",
+    "cold_severity": 0.667,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0120",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-02",
+    "cold_severity": 0.697,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0121",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-03",
+    "cold_severity": 0.576,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0122",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-03",
+    "cold_severity": 0.582,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0123",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-03",
+    "cold_severity": 0.522,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0124",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-03",
+    "cold_severity": 0.557,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0125",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-03",
+    "cold_severity": 0.635,
+    "predicted_people": null,
+    "actual_people": 22,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0126",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-03",
+    "cold_severity": 0.585,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0127",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-03",
+    "cold_severity": 0.674,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0128",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-03",
+    "cold_severity": 0.618,
+    "predicted_people": null,
+    "actual_people": 10,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0129",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-04",
+    "cold_severity": 0.431,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0130",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-04",
+    "cold_severity": 0.468,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0131",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-04",
+    "cold_severity": 0.384,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0132",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-04",
+    "cold_severity": 0.512,
+    "predicted_people": null,
+    "actual_people": 26,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0133",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-04",
+    "cold_severity": 0.512,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0134",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-04",
+    "cold_severity": 0.473,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0135",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-04",
+    "cold_severity": 0.536,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0136",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-04",
+    "cold_severity": 0.537,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0137",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-05",
+    "cold_severity": 0.399,
+    "predicted_people": null,
+    "actual_people": 14,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0138",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-05",
+    "cold_severity": 0.305,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0139",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-05",
+    "cold_severity": 0.363,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0140",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-05",
+    "cold_severity": 0.28,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0141",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-05",
+    "cold_severity": 0.341,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0142",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-05",
+    "cold_severity": 0.384,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0143",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-05",
+    "cold_severity": 0.271,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0144",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-05",
+    "cold_severity": 0.375,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0145",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-06",
+    "cold_severity": 0.692,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0146",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-06",
+    "cold_severity": 0.654,
+    "predicted_people": null,
+    "actual_people": 26,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0147",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-06",
+    "cold_severity": 0.78,
+    "predicted_people": null,
+    "actual_people": 33,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0148",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-06",
+    "cold_severity": 0.659,
+    "predicted_people": null,
+    "actual_people": 36,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0149",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-06",
+    "cold_severity": 0.654,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0150",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-06",
+    "cold_severity": 0.81,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0151",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-06",
+    "cold_severity": 0.645,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0152",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-06",
+    "cold_severity": 0.774,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0153",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-07",
+    "cold_severity": 0.674,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0154",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-07",
+    "cold_severity": 0.68,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0155",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-07",
+    "cold_severity": 0.784,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0156",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-07",
+    "cold_severity": 0.831,
+    "predicted_people": null,
+    "actual_people": 34,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0157",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-07",
+    "cold_severity": 0.818,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0158",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-07",
+    "cold_severity": 0.753,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0159",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-07",
+    "cold_severity": 0.718,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0160",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-07",
+    "cold_severity": 0.727,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0161",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-08",
+    "cold_severity": 0.568,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0162",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-08",
+    "cold_severity": 0.625,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0163",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-08",
+    "cold_severity": 0.582,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0164",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-08",
+    "cold_severity": 0.574,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0165",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-08",
+    "cold_severity": 0.637,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0166",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-08",
+    "cold_severity": 0.494,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0167",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-08",
+    "cold_severity": 0.473,
+    "predicted_people": null,
+    "actual_people": 8,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0168",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-08",
+    "cold_severity": 0.523,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0169",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-09",
+    "cold_severity": 0.523,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0170",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-09",
+    "cold_severity": 0.602,
+    "predicted_people": null,
+    "actual_people": 29,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0171",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-09",
+    "cold_severity": 0.612,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0172",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-09",
+    "cold_severity": 0.609,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0173",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-09",
+    "cold_severity": 0.61,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0174",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-09",
+    "cold_severity": 0.578,
+    "predicted_people": null,
+    "actual_people": 33,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0175",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-09",
+    "cold_severity": 0.663,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0176",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-09",
+    "cold_severity": 0.574,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0177",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-10",
+    "cold_severity": 0.628,
+    "predicted_people": null,
+    "actual_people": 40,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0178",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-10",
+    "cold_severity": 0.733,
+    "predicted_people": null,
+    "actual_people": 37,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0179",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-10",
+    "cold_severity": 0.732,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0180",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-10",
+    "cold_severity": 0.738,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0181",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-10",
+    "cold_severity": 0.694,
+    "predicted_people": null,
+    "actual_people": 22,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0182",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-10",
+    "cold_severity": 0.564,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0183",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-10",
+    "cold_severity": 0.573,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0184",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-10",
+    "cold_severity": 0.733,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0185",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-11",
+    "cold_severity": 0.428,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0186",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-11",
+    "cold_severity": 0.437,
+    "predicted_people": null,
+    "actual_people": 28,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0187",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-11",
+    "cold_severity": 0.389,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0188",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-11",
+    "cold_severity": 0.472,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0189",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-11",
+    "cold_severity": 0.402,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0190",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-11",
+    "cold_severity": 0.463,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0191",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-11",
+    "cold_severity": 0.466,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0192",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-11",
+    "cold_severity": 0.473,
+    "predicted_people": null,
+    "actual_people": 11,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0193",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-12",
+    "cold_severity": 0.566,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0194",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-12",
+    "cold_severity": 0.639,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0195",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-12",
+    "cold_severity": 0.625,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0196",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-12",
+    "cold_severity": 0.647,
+    "predicted_people": null,
+    "actual_people": 33,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0197",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-12",
+    "cold_severity": 0.602,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0198",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-12",
+    "cold_severity": 0.692,
+    "predicted_people": null,
+    "actual_people": 29,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0199",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-12",
+    "cold_severity": 0.745,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0200",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-12",
+    "cold_severity": 0.651,
+    "predicted_people": null,
+    "actual_people": 12,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0201",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-13",
+    "cold_severity": 0.648,
+    "predicted_people": null,
+    "actual_people": 22,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0202",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-13",
+    "cold_severity": 0.766,
+    "predicted_people": null,
+    "actual_people": 39,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0203",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-13",
+    "cold_severity": 0.622,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0204",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-13",
+    "cold_severity": 0.684,
+    "predicted_people": null,
+    "actual_people": 32,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0205",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-13",
+    "cold_severity": 0.778,
+    "predicted_people": null,
+    "actual_people": 21,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0206",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-13",
+    "cold_severity": 0.673,
+    "predicted_people": null,
+    "actual_people": 32,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0207",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-13",
+    "cold_severity": 0.695,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0208",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-13",
+    "cold_severity": 0.664,
+    "predicted_people": null,
+    "actual_people": 17,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0209",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-14",
+    "cold_severity": 0.745,
+    "predicted_people": null,
+    "actual_people": 22,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0210",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-14",
+    "cold_severity": 0.762,
+    "predicted_people": null,
+    "actual_people": 34,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0211",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-14",
+    "cold_severity": 0.718,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0212",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-14",
+    "cold_severity": 0.766,
+    "predicted_people": null,
+    "actual_people": 24,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0213",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-14",
+    "cold_severity": 0.849,
+    "predicted_people": null,
+    "actual_people": 18,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0214",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-14",
+    "cold_severity": 0.78,
+    "predicted_people": null,
+    "actual_people": 30,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0215",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-14",
+    "cold_severity": 0.79,
+    "predicted_people": null,
+    "actual_people": 15,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0216",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-14",
+    "cold_severity": 0.818,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0217",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-15",
+    "cold_severity": 0.802,
+    "predicted_people": null,
+    "actual_people": 32,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0218",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-15",
+    "cold_severity": 0.821,
+    "predicted_people": null,
+    "actual_people": 38,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0219",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-15",
+    "cold_severity": 0.76,
+    "predicted_people": null,
+    "actual_people": 31,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0220",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-15",
+    "cold_severity": 0.761,
+    "predicted_people": null,
+    "actual_people": 37,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0221",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-15",
+    "cold_severity": 0.824,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0222",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-15",
+    "cold_severity": 0.8,
+    "predicted_people": null,
+    "actual_people": 35,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0223",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-15",
+    "cold_severity": 0.718,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0224",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-15",
+    "cold_severity": 0.889,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0225",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-16",
+    "cold_severity": 0.718,
+    "predicted_people": null,
+    "actual_people": 19,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0226",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-16",
+    "cold_severity": 0.792,
+    "predicted_people": null,
+    "actual_people": 44,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0227",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-16",
+    "cold_severity": 0.841,
+    "predicted_people": null,
+    "actual_people": 37,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0228",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-16",
+    "cold_severity": 0.705,
+    "predicted_people": null,
+    "actual_people": 26,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0229",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-16",
+    "cold_severity": 0.779,
+    "predicted_people": null,
+    "actual_people": 25,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0230",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-16",
+    "cold_severity": 0.849,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0231",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-16",
+    "cold_severity": 0.78,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0232",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-16",
+    "cold_severity": 0.807,
+    "predicted_people": null,
+    "actual_people": 10,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0233",
+    "zone_id": "zone_kashmere_gate",
+    "date": "2026-12-17",
+    "cold_severity": 0.842,
+    "predicted_people": null,
+    "actual_people": 23,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0234",
+    "zone_id": "zone_old_delhi_station",
+    "date": "2026-12-17",
+    "cold_severity": 0.784,
+    "predicted_people": null,
+    "actual_people": 29,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0235",
+    "zone_id": "zone_isbt",
+    "date": "2026-12-17",
+    "cold_severity": 0.828,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0236",
+    "zone_id": "zone_anand_vihar",
+    "date": "2026-12-17",
+    "cold_severity": 0.804,
+    "predicted_people": null,
+    "actual_people": 32,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0237",
+    "zone_id": "zone_nizamuddin",
+    "date": "2026-12-17",
+    "cold_severity": 0.808,
+    "predicted_people": null,
+    "actual_people": 16,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0238",
+    "zone_id": "zone_sarai_kale_khan",
+    "date": "2026-12-17",
+    "cold_severity": 0.853,
+    "predicted_people": null,
+    "actual_people": 28,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0239",
+    "zone_id": "zone_aiims_flyover",
+    "date": "2026-12-17",
+    "cold_severity": 0.849,
+    "predicted_people": null,
+    "actual_people": 27,
+    "forecast_error": null,
+    "is_synthetic": true
+  },
+  {
+    "log_id": "log_0240",
+    "zone_id": "zone_connaught_place",
+    "date": "2026-12-17",
+    "cold_severity": 0.802,
+    "predicted_people": null,
+    "actual_people": 20,
+    "forecast_error": null,
+    "is_synthetic": true
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "shelter_id": "sh_yamuna_pushta",
+    "name": "Yamuna Pushta Night Shelter",
+    "latitude": 28.664,
+    "longitude": 77.2345,
+    "total_beds": 80,
+    "occupied_beds": 58,
+    "is_synthetic": true
+  },
+  {
+    "shelter_id": "sh_old_delhi_east",
+    "name": "Old Delhi East Rain Basera",
+    "latitude": 28.6598,
+    "longitude": 77.231,
+    "total_beds": 60,
+    "occupied_beds": 49,
+    "is_synthetic": true
+  },
+  {
+    "shelter_id": "sh_anand_vihar_transit",
+    "name": "Anand Vihar Transit Shelter",
+    "latitude": 28.6485,
+    "longitude": 77.312,
+    "total_beds": 75,
+    "occupied_beds": 42,
+    "is_synthetic": true
+  },
+  {
+    "shelter_id": "sh_nizamuddin_west",
+    "name": "Nizamuddin West Shelter",
+    "latitude": 28.5895,
+    "longitude": 77.246,
+    "total_beds": 50,
+    "occupied_beds": 37,
+    "is_synthetic": true
+  },
+  {
+    "shelter_id": "sh_sarai_kale_khan",
+    "name": "Sarai Kale Khan Night Shelter",
+    "latitude": 28.5865,
+    "longitude": 77.2602,
+    "total_beds": 65,
+    "occupied_beds": 65,
+    "is_synthetic": true
+  },
+  {
+    "shelter_id": "sh_safdarjung_aiims",
+    "name": "Safdarjung AIIMS Shelter",
+    "latitude": 28.569,
+    "longitude": 77.2075,
+    "total_beds": 45,
+    "occupied_beds": 24,
+    "is_synthetic": true
+  }
+]
