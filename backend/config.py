@@ -53,6 +53,39 @@ class Config:
     WEATHER_FORECAST_DAYS: int = int(os.getenv("WEATHER_FORECAST_DAYS", "3"))
     WEATHER_TIMEOUT_SECONDS: float = float(os.getenv("WEATHER_TIMEOUT_SECONDS", "8.0"))
 
+    # Hotspot clustering (DBSCAN + haversine) settings.
+    CLUSTER_EPS_METERS: float = float(os.getenv("CLUSTER_EPS_METERS", "150.0"))
+    CLUSTER_MIN_SAMPLES: int = int(os.getenv("CLUSTER_MIN_SAMPLES", "1"))
+    CLUSTER_TIME_WINDOW_TZ: str = os.getenv("CLUSTER_TIME_WINDOW_TZ", "Asia/Kolkata")
+    CLUSTER_NIGHT_START_HOUR: int = int(os.getenv("CLUSTER_NIGHT_START_HOUR", "18"))
+    CLUSTER_NIGHT_END_HOUR: int = int(os.getenv("CLUSTER_NIGHT_END_HOUR", "8"))
+
+    # Poisson-Gamma forecasting settings.
+    FORECAST_ALPHA0: float = float(os.getenv("FORECAST_ALPHA0", "2.0"))
+    FORECAST_RATE0: float = float(os.getenv("FORECAST_RATE0", "0.2"))
+    FORECAST_BETA: float = float(os.getenv("FORECAST_BETA", "0.8"))
+    FORECAST_INTERVAL_LEVEL: float = float(os.getenv("FORECAST_INTERVAL_LEVEL", "0.80"))
+
+    # Priority scoring settings (T is in minutes).
+    PRIORITY_W_CHILDREN: float = float(os.getenv("PRIORITY_W_CHILDREN", "0.40"))
+    PRIORITY_W_ELDERLY: float = float(os.getenv("PRIORITY_W_ELDERLY", "0.30"))
+    PRIORITY_W_DISABILITY: float = float(os.getenv("PRIORITY_W_DISABILITY", "0.35"))
+    PRIORITY_UNKNOWN_FLAG_WEIGHT: float = float(
+        os.getenv("PRIORITY_UNKNOWN_FLAG_WEIGHT", "0.50")
+    )
+    PRIORITY_MAX_TRAVEL_MINUTES: float = float(
+        os.getenv("PRIORITY_MAX_TRAVEL_MINUTES", "60.0")
+    )
+    PRIORITY_DEFAULT_TRAVEL_MINUTES: float = float(
+        os.getenv("PRIORITY_DEFAULT_TRAVEL_MINUTES", "15.0")
+    )
+    PRIORITY_SIMILAR_SIZE_TOLERANCE: float = float(
+        os.getenv("PRIORITY_SIMILAR_SIZE_TOLERANCE", "0.25")
+    )
+    PRIORITY_VULN_MIN_RANK_RATIO: float = float(
+        os.getenv("PRIORITY_VULN_MIN_RANK_RATIO", "0.0")
+    )
+
 
 class DevelopmentConfig(Config):
     """Local development configuration."""
