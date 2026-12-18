@@ -5,15 +5,19 @@ from flask_cors import CORS
 
 try:
     from backend.config import Config, get_config
+    from backend.routes.dispatch_routes import dispatch_bp
     from backend.routes.forecast_routes import forecast_bp
     from backend.routes.hotspots_routes import hotspots_bp
     from backend.routes.priority_routes import priority_bp
+    from backend.routes.resources_routes import resources_bp
     from backend.routes.weather_routes import weather_bp
 except ImportError:
     from config import Config, get_config
+    from routes.dispatch_routes import dispatch_bp
     from routes.forecast_routes import forecast_bp
     from routes.hotspots_routes import hotspots_bp
     from routes.priority_routes import priority_bp
+    from routes.resources_routes import resources_bp
     from routes.weather_routes import weather_bp
 
 
@@ -89,6 +93,8 @@ def create_app(config_class: type[Config] | None = None) -> Flask:
     app.register_blueprint(hotspots_bp)
     app.register_blueprint(forecast_bp)
     app.register_blueprint(priority_bp)
+    app.register_blueprint(resources_bp)
+    app.register_blueprint(dispatch_bp)
     register_error_handlers(app)
 
     return app
