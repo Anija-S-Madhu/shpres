@@ -7,11 +7,13 @@ try:
     from backend.config import Config, get_config
     from backend.routes.forecast_routes import forecast_bp
     from backend.routes.hotspots_routes import hotspots_bp
+    from backend.routes.priority_routes import priority_bp
     from backend.routes.weather_routes import weather_bp
 except ImportError:
     from config import Config, get_config
     from routes.forecast_routes import forecast_bp
     from routes.hotspots_routes import hotspots_bp
+    from routes.priority_routes import priority_bp
     from routes.weather_routes import weather_bp
 
 
@@ -86,6 +88,7 @@ def create_app(config_class: type[Config] | None = None) -> Flask:
     app.register_blueprint(weather_bp)
     app.register_blueprint(hotspots_bp)
     app.register_blueprint(forecast_bp)
+    app.register_blueprint(priority_bp)
     register_error_handlers(app)
 
     return app
