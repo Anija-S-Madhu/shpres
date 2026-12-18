@@ -32,6 +32,27 @@ class Config:
     PORT: int = int(os.getenv("PORT", "5000"))
     CORS_ORIGINS: str | list[str] = _parse_cors_origins(os.getenv("CORS_ORIGINS", "*"))
 
+    # Internal cold severity heuristic settings (not an IMD classification).
+    COLD_TEMP_WARM_C: float = float(os.getenv("COLD_TEMP_WARM_C", "15.0"))
+    COLD_TEMP_SEVERE_C: float = float(os.getenv("COLD_TEMP_SEVERE_C", "2.0"))
+    COLD_TEMP_WEIGHT: float = float(os.getenv("COLD_TEMP_WEIGHT", "0.75"))
+    COLD_WIND_MAX_KMH: float = float(os.getenv("COLD_WIND_MAX_KMH", "40.0"))
+    COLD_WIND_WEIGHT: float = float(os.getenv("COLD_WIND_WEIGHT", "0.25"))
+
+    COLD_ALERT_MODERATE_MIN: float = float(os.getenv("COLD_ALERT_MODERATE_MIN", "0.25"))
+    COLD_ALERT_HIGH_MIN: float = float(os.getenv("COLD_ALERT_HIGH_MIN", "0.50"))
+    COLD_ALERT_SEVERE_MIN: float = float(os.getenv("COLD_ALERT_SEVERE_MIN", "0.75"))
+
+    # Open-Meteo weather forecast API settings (no API key required).
+    WEATHER_API_URL: str = os.getenv(
+        "WEATHER_API_URL", "https://api.open-meteo.com/v1/forecast"
+    )
+    WEATHER_DEFAULT_LAT: float = float(os.getenv("WEATHER_DEFAULT_LAT", "28.61"))
+    WEATHER_DEFAULT_LON: float = float(os.getenv("WEATHER_DEFAULT_LON", "77.21"))
+    WEATHER_TIMEZONE: str = os.getenv("WEATHER_TIMEZONE", "Asia/Kolkata")
+    WEATHER_FORECAST_DAYS: int = int(os.getenv("WEATHER_FORECAST_DAYS", "3"))
+    WEATHER_TIMEOUT_SECONDS: float = float(os.getenv("WEATHER_TIMEOUT_SECONDS", "8.0"))
+
 
 class DevelopmentConfig(Config):
     """Local development configuration."""

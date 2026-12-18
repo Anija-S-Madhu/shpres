@@ -5,8 +5,10 @@ from flask_cors import CORS
 
 try:
     from backend.config import Config, get_config
+    from backend.routes.weather_routes import weather_bp
 except ImportError:
     from config import Config, get_config
+    from routes.weather_routes import weather_bp
 
 
 def register_error_handlers(app: Flask) -> None:
@@ -77,6 +79,7 @@ def create_app(config_class: type[Config] | None = None) -> Flask:
 
     CORS(app, resources={r"/*": {"origins": app.config["CORS_ORIGINS"]}})
     register_routes(app)
+    app.register_blueprint(weather_bp)
     register_error_handlers(app)
 
     return app
