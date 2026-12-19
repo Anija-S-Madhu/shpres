@@ -10,6 +10,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, TypeVar
 
+from backend.database.dynamodb import DynamoDBRepository as _DynamoDBImpl
 from backend.database.models import NightlyLog, Report, Shelter, Team
 from backend.utils.exceptions import (
     InsufficientCapacityError,
@@ -275,64 +276,34 @@ class LocalJSONRepository(DataRepository):
         return self._update(self._LOGS_FILE, log, "log_id", validate_nightly_log)
 
 
-class DynamoDBRepository(DataRepository):
-    """Placeholder for a future AWS DynamoDB repository implementation.
+class DynamoDBRepository(_DynamoDBImpl, DataRepository):
+    """Concrete DynamoDB repository implementing the DataRepository interface."""
 
-    Intentionally unimplemented while Shpres runs locally without AWS.
-    """
 
-    def __init__(self, *_args: Any, **_kwargs: Any) -> None:
-        raise NotImplementedError(
-            "DynamoDBRepository is a placeholder for future AWS integration."
-        )
+def get_repository(config: Any = None) -> DataRepository:
+    """Return LocalJSONRepository or DynamoDBRepository based on REPOSITORY_BACKEND."""
+    from backend.config import Config
 
-    def add_report(self, report: Report) -> Report:
-        raise NotImplementedError
+    if isinstance(config, dict):
+        backend = str(config.get("REPOSITORY_BACKEND", Config.REPOSITORY_BACKEND)).lower()
+        data_dir = config.get("DATA_DIR", DEFAULT_DATA_DIR)
+        region = config.get("AWS_REGION", Config.AWS_REGION)
+        prefix = config.get("DYNAMODB_TABLE_PREFIX", Config.DYNAMODB_TABLE_PREFIX)
+    elif config is not None:
+        backend = str(getattr(config, "REPOSITORY_BACKEND", Config.REPOSITORY_BACKEND)).lower()
+        data_dir = getattr(config, "DATA_DIR", DEFAULT_DATA_DIR)
+        region = getattr(config, "AWS_REGION", Config.AWS_REGION)
+        prefix = getattr(config, "DYNAMODB_TABLE_PREFIX", Config.DYNAMODB_TABLE_PREFIX)
+    else:
+        backend = Config.REPOSITORY_BACKEND.lower()
+        data_dir = Config.DATA_DIR
+        region = Config.AWS_REGION
+        prefix = Config.DYNAMODB_TABLE_PREFIX
 
-    def get_report(self, report_id: str) -> Report | None:
-        raise NotImplementedError
-
-    def list_reports(self) -> list[Report]:
-        raise NotImplementedError
-
-    def update_report(self, report: Report) -> Report:
-        raise NotImplementedError
-
-    def add_shelter(self, shelter: Shelter) -> Shelter:
-        raise NotImplementedError
-
-    def get_shelter(self, shelter_id: str) -> Shelter | None:
-        raise NotImplementedError
-
-    def list_shelters(self) -> list[Shelter]:
-        raise NotImplementedError
-
-    def update_shelter(self, shelter: Shelter) -> Shelter:
-        raise NotImplementedError
-
-    def update_shelter_beds(self, shelter_id: str, bed_delta: int) -> Shelter:
-        raise NotImplementedError
-
-    def add_team(self, team: Team) -> Team:
-        raise NotImplementedError
-
-    def get_team(self, team_id: str) -> Team | None:
-        raise NotImplementedError
-
-    def list_teams(self) -> list[Team]:
-        raise NotImplementedError
-
-    def update_team(self, team: Team) -> Team:
-        raise NotImplementedError
-
-    def add_nightly_log(self, log: NightlyLog) -> NightlyLog:
-        raise NotImplementedError
-
-    def get_nightly_log(self, log_id: str) -> NightlyLog | None:
-        raise NotImplementedError
-
-    def list_nightly_logs(self) -> list[NightlyLog]:
-        raise NotImplementedError
-
-    def update_nightly_log(self, log: NightlyLog) -> NightlyLog:
-        raise NotImplementedError
+    if backend == "dynamodb":
+        return DynamoDBRepository(region_name=region, table_prefix=prefix)
+    if backend == "local":
+        return LocalJSONRepository(data_dir=data_dir)
+    raise ValidationError(
+        f"Unsupported REPOSITORY_BACKEND '{backend}'. Expected 'local' or 'dynamodb'."
+    )

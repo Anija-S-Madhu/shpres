@@ -5,7 +5,11 @@ import json
 import pytest
 
 from backend.database.models import NightlyLog, Report, Shelter, Team
-from backend.database.repositories import DynamoDBRepository, LocalJSONRepository
+from backend.database.repositories import (
+    DynamoDBRepository,
+    LocalJSONRepository,
+    get_repository,
+)
 from backend.utils.exceptions import (
     InsufficientCapacityError,
     NotFoundError,
@@ -127,6 +131,11 @@ def test_shelter_bed_update_and_capacity_refusal(repo, tmp_path):
         repo.update_shelter_beds("sh_missing", 1)
 
 
-def test_dynamodb_repository_is_placeholder():
-    with pytest.raises(NotImplementedError):
-        DynamoDBRepository()
+def test_get_repository_defaults_to_local(tmp_path):
+    repo = get_repository({"REPOSITORY_BACKEND": "local", "DATA_DIR": str(tmp_path)})
+    assert isinstance(repo, LocalJSONRepository)
+
+
+def test_get_repository_rejects_unknown_backend():
+    with pytest.raises(ValidationError):
+        get_repository({"REPOSITORY_BACKEND": "sqlite"})

@@ -100,6 +100,18 @@ class Config:
     )
     DATA_DIR: str = os.getenv("DATA_DIR", str(BASE_DIR / "data" / "synthetic"))
 
+    # Storage backend and AWS configuration (local-first; no credentials required locally).
+    REPOSITORY_BACKEND: str = os.getenv("REPOSITORY_BACKEND", "local").strip().lower()
+    AWS_REGION: str = os.getenv("AWS_REGION", "ap-south-1")
+    DYNAMODB_TABLE_PREFIX: str = os.getenv("DYNAMODB_TABLE_PREFIX", "shpres_")
+
+    # AWS Bedrock settings (small token limits enforced on every call).
+    BEDROCK_MODEL_ID: str = os.getenv(
+        "BEDROCK_MODEL_ID", "anthropic.claude-3-haiku-20240307-v1:0"
+    )
+    BEDROCK_MAX_TOKENS_EXTRACT: int = int(os.getenv("BEDROCK_MAX_TOKENS_EXTRACT", "256"))
+    BEDROCK_MAX_TOKENS_BRIEFING: int = int(os.getenv("BEDROCK_MAX_TOKENS_BRIEFING", "160"))
+
 
 class DevelopmentConfig(Config):
     """Local development configuration."""
