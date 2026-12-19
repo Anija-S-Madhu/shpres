@@ -18,6 +18,7 @@ from backend.ml.evaluation import rolling_backtest
 from backend.ml.forecasting import PoissonGammaForecaster
 from backend.ml.priority import rank_hotspots
 from backend.ml.routing import create_dispatch_plan, reroute
+from backend.services.bedrock_service import generate_briefing, render_briefing_template
 from backend.services.location_service import HaversineTravelTime
 from backend.services.weather_service import fetch_weather_forecast
 from backend.utils.exceptions import ValidationError, WeatherServiceError
@@ -122,6 +123,30 @@ def create_plan():
     plan["cold_severity"] = cold_severity
     plan["is_synthetic"] = any(h.get("is_synthetic") for h in hotspots)
     plan["human_approval_required"] = True
+
+    # Attach at most ONE briefing for the lead assignment (no per-assignment loop).
+    if plan["assignments"]:
+        lead = plan["assignments"][0]
+        use_bedrock = (
+            current_app.config.get("REPOSITORY_BACKEND") == "dynamodb"
+            or bool(body.get("include_briefing", False))
+        )
+        if use_bedrock:
+            plan["briefing"] = generate_briefing(lead, config=current_app.config)
+        else:
+            plan["briefing"] = {
+                "text": render_briefing_template(lead),
+                "source": "template",
+                "fallback_reason": "local_mode_template",
+                "token_usage": {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0},
+            }
+    else:
+        plan["briefing"] = {
+            "text": "No team assignments were created for this plan.",
+            "source": "template",
+            "fallback_reason": "no_assignments",
+            "token_usage": {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0},
+        }
 
     _save_plan(plan)
     return jsonify({"status": "success", "plan": plan}), 201
