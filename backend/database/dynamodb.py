@@ -57,13 +57,14 @@ def _from_dynamodb(value: Any) -> Any:
 
 
 def table_names(prefix: str | None = None) -> dict[str, str]:
-    """Return canonical DynamoDB table names for all four Shpres entities."""
+    """Return canonical DynamoDB table names for all five Shpres entities."""
     pfx = Config.DYNAMODB_TABLE_PREFIX if prefix is None else prefix
     return {
         "reports": f"{pfx}reports",
         "shelters": f"{pfx}shelters",
         "teams": f"{pfx}teams",
         "nightly_logs": f"{pfx}nightly_logs",
+        "plans": f"{pfx}plans",
     }
 
 
@@ -271,3 +272,40 @@ class DynamoDBRepository:
 
     def update_nightly_log(self, log: NightlyLog) -> NightlyLog:
         return self._update("nightly_logs", log, "log_id", validate_nightly_log)
+
+    # --- Dispatch Plans (O(1) LATEST pointer + plan_id history item) ---
+    def save_plan(self, plan: dict[str, Any]) -> dict[str, Any]:
+        plan_id = str(plan["plan_id"])
+        table = self._table("plans")
+        logger.info("AWS DynamoDB PutItem table=%s plan_id=%s", self.tables["plans"], plan_id)
+        item = _to_dynamodb(plan)
+        table.put_item(Item=item)
+        latest_item = _to_dynamodb({**plan, "plan_id": "LATEST", "active_plan_id": plan_id})
+        table.put_item(Item=latest_item)
+        return plan
+
+    def get_latest_plan(self) -> dict[str, Any] | None:
+        logger.info("AWS DynamoDB GetItem table=%s plan_id=LATEST", self.tables["plans"])
+        response = self._table("plans").get_item(Key={"plan_id": "LATEST"})
+        raw = response.get("Item")
+        if raw is None:
+            return None
+        parsed = _from_dynamodb(raw)
+        active_id = parsed.pop("active_plan_id", parsed.get("plan_id"))
+        parsed["plan_id"] = active_id
+        return parsed
+
+    def clear_plans(self) -> None:
+        table = self._table("plans")
+        logger.info("AWS DynamoDB Scan+Delete table=%s", self.tables["plans"])
+        response = table.scan(ProjectionExpression="plan_id")
+        items = response.get("Items", [])
+        while "LastEvaluatedKey" in response:
+            response = table.scan(
+                ProjectionExpression="plan_id",
+                ExclusiveStartKey=response["LastEvaluatedKey"],
+            )
+            items.extend(response.get("Items", []))
+        with table.batch_writer() as writer:
+            for item in items:
+                writer.delete_item(Key={"plan_id": item["plan_id"]})

@@ -120,3 +120,26 @@ def test_duplicate_put_raises_validation_error_mocked():
     shelter = Shelter("sh_1", "Test", 28.66, 77.23, 10, 2, True)
     with pytest.raises(ValidationError):
         repo.add_shelter(shelter)
+
+
+def test_save_and_get_latest_plan_mocked():
+    resource, table = _make_mock_resource()
+    repo = DynamoDBRepository(resource=resource)
+    plan = {
+        "plan_id": "plan_001",
+        "status": "proposed",
+        "total_people_assigned": 27,
+        "assignments": [{"people_to_help": 15, "travel_to_hotspot_min": 42.9}],
+    }
+
+    repo.save_plan(plan)
+    assert table.put_item.call_count == 2
+    latest_written = table.put_item.call_args_list[1].kwargs["Item"]
+    assert latest_written["plan_id"] == "LATEST"
+    assert latest_written["active_plan_id"] == "plan_001"
+
+    table.get_item.return_value = {"Item": latest_written}
+    loaded = repo.get_latest_plan()
+    assert loaded["plan_id"] == "plan_001"
+    assert loaded["status"] == "proposed"
+    assert loaded["assignments"][0]["travel_to_hotspot_min"] == 42.9

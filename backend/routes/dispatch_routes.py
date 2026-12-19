@@ -2,10 +2,6 @@
 
 from __future__ import annotations
 
-import json
-import os
-import tempfile
-from pathlib import Path
 from typing import Any
 
 from flask import Blueprint, current_app, jsonify, request
@@ -30,29 +26,12 @@ def _get_repo() -> DataRepository:
     return get_repository(current_app.config)
 
 
-def _plan_path() -> Path:
-    return Path(current_app.config["DISPATCH_PLAN_PATH"])
-
-
 def _save_plan(plan: dict[str, Any]) -> None:
-    path = _plan_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as tmp_file:
-            tmp_file.write(json.dumps(plan, indent=2) + "\n")
-        os.replace(tmp_name, path)
-    except Exception:
-        if os.path.exists(tmp_name):
-            os.unlink(tmp_name)
-        raise
+    _get_repo().save_plan(plan)
 
 
 def _load_plan() -> dict[str, Any] | None:
-    path = _plan_path()
-    if not path.exists():
-        return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _get_repo().get_latest_plan()
 
 
 def _parse_float(value: Any, name: str) -> float:

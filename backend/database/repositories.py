@@ -92,6 +92,16 @@ class DataRepository(ABC):
     @abstractmethod
     def update_nightly_log(self, log: NightlyLog) -> NightlyLog: ...
 
+    # Dispatch Plans
+    @abstractmethod
+    def save_plan(self, plan: dict[str, Any]) -> dict[str, Any]: ...
+
+    @abstractmethod
+    def get_latest_plan(self) -> dict[str, Any] | None: ...
+
+    @abstractmethod
+    def clear_plans(self) -> None: ...
+
 
 class LocalJSONRepository(DataRepository):
     """File-backed repository storing validated JSON arrays locally (no AWS)."""
@@ -101,9 +111,14 @@ class LocalJSONRepository(DataRepository):
     _TEAMS_FILE = "teams.json"
     _LOGS_FILE = "nightly_logs.json"
 
-    def __init__(self, data_dir: str | Path = DEFAULT_DATA_DIR) -> None:
+    def __init__(
+        self,
+        data_dir: str | Path = DEFAULT_DATA_DIR,
+        plan_path: str | Path | None = None,
+    ) -> None:
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
+        self._plan_path = Path(plan_path) if plan_path is not None else (self.data_dir / "dispatch_plan.json")
 
     def _file_path(self, filename: str) -> Path:
         return self.data_dir / filename
@@ -275,6 +290,29 @@ class LocalJSONRepository(DataRepository):
     def update_nightly_log(self, log: NightlyLog) -> NightlyLog:
         return self._update(self._LOGS_FILE, log, "log_id", validate_nightly_log)
 
+    # --- Dispatch Plans ---
+    def save_plan(self, plan: dict[str, Any]) -> dict[str, Any]:
+        self._plan_path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(dir=self._plan_path.parent, suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as tmp_file:
+                tmp_file.write(json.dumps(plan, indent=2) + "\n")
+            os.replace(tmp_name, self._plan_path)
+        except Exception:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+            raise
+        return plan
+
+    def get_latest_plan(self) -> dict[str, Any] | None:
+        if not self._plan_path.exists():
+            return None
+        return json.loads(self._plan_path.read_text(encoding="utf-8"))
+
+    def clear_plans(self) -> None:
+        if self._plan_path.exists():
+            self._plan_path.unlink()
+
 
 class DynamoDBRepository(_DynamoDBImpl, DataRepository):
     """Concrete DynamoDB repository implementing the DataRepository interface."""
@@ -287,23 +325,26 @@ def get_repository(config: Any = None) -> DataRepository:
     if isinstance(config, dict):
         backend = str(config.get("REPOSITORY_BACKEND", Config.REPOSITORY_BACKEND)).lower()
         data_dir = config.get("DATA_DIR", DEFAULT_DATA_DIR)
+        plan_path = config.get("DISPATCH_PLAN_PATH", None)
         region = config.get("AWS_REGION", Config.AWS_REGION)
         prefix = config.get("DYNAMODB_TABLE_PREFIX", Config.DYNAMODB_TABLE_PREFIX)
     elif config is not None:
         backend = str(getattr(config, "REPOSITORY_BACKEND", Config.REPOSITORY_BACKEND)).lower()
         data_dir = getattr(config, "DATA_DIR", DEFAULT_DATA_DIR)
+        plan_path = getattr(config, "DISPATCH_PLAN_PATH", None)
         region = getattr(config, "AWS_REGION", Config.AWS_REGION)
         prefix = getattr(config, "DYNAMODB_TABLE_PREFIX", Config.DYNAMODB_TABLE_PREFIX)
     else:
         backend = Config.REPOSITORY_BACKEND.lower()
         data_dir = Config.DATA_DIR
+        plan_path = Config.DISPATCH_PLAN_PATH
         region = Config.AWS_REGION
         prefix = Config.DYNAMODB_TABLE_PREFIX
 
     if backend == "dynamodb":
         return DynamoDBRepository(region_name=region, table_prefix=prefix)
     if backend == "local":
-        return LocalJSONRepository(data_dir=data_dir)
+        return LocalJSONRepository(data_dir=data_dir, plan_path=plan_path)
     raise ValidationError(
         f"Unsupported REPOSITORY_BACKEND '{backend}'. Expected 'local' or 'dynamodb'."
     )

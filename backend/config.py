@@ -102,7 +102,12 @@ class Config:
 
     # Storage backend and AWS configuration (local-first; no credentials required locally).
     REPOSITORY_BACKEND: str = os.getenv("REPOSITORY_BACKEND", "local").strip().lower()
-    AWS_REGION: str = os.getenv("AWS_REGION", "ap-south-1")
+    # On AWS Lambda, AWS_REGION is reserved and injected automatically by the runtime.
+    AWS_REGION: str = (
+        os.getenv("AWS_REGION")
+        or os.getenv("AWS_DEFAULT_REGION")
+        or "ap-south-1"
+    )
     DYNAMODB_TABLE_PREFIX: str = os.getenv("DYNAMODB_TABLE_PREFIX", "shpres_")
 
     # AWS Bedrock settings (disabled by default; not available on this account).

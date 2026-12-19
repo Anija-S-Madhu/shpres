@@ -77,6 +77,14 @@ def _table_definitions(prefix: str) -> list[dict]:
                 }
             ],
         },
+        {
+            "TableName": names["plans"],
+            "BillingMode": "PAY_PER_REQUEST",
+            "AttributeDefinitions": [
+                {"AttributeName": "plan_id", "AttributeType": "S"},
+            ],
+            "KeySchema": [{"AttributeName": "plan_id", "KeyType": "HASH"}],
+        },
     ]
 
 

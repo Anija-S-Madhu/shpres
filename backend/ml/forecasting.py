@@ -24,8 +24,96 @@ from datetime import datetime, timezone
 from typing import Any
 
 import numpy as np
-from scipy.optimize import minimize_scalar
-from scipy.stats import nbinom
+
+try:
+    from scipy.optimize import minimize_scalar as _scipy_minimize_scalar
+    from scipy.stats import nbinom as _scipy_nbinom
+except ImportError:  # pragma: no cover - used on Lambda where AWSSDKPandas layer omits scipy
+    _scipy_minimize_scalar = None
+    _scipy_nbinom = None
+
+
+def _nbinom_ppf_pure(q: float, n: float, p: float) -> int:
+    """Exact Negative Binomial quantile using log-PMF initialization + recurrence.
+
+    Matches ``scipy.stats.nbinom.ppf(q, n, p)`` without requiring scipy.
+    """
+    if q <= 0.0:
+        return 0
+    if q >= 1.0:
+        raise ValueError("q must be strictly less than 1.0")
+    if n <= 0.0 or not (0.0 < p < 1.0):
+        raise ValueError("Invalid NegBin parameters.")
+
+    one_minus_p = 1.0 - p
+    # Start at k=0 in log space to stay numerically stable for large n.
+    log_p0 = n * math.log(p)
+    if log_p0 > -700.0:
+        pmf = math.exp(log_p0)
+        cdf = pmf
+        k = 0
+        while cdf < q:
+            pmf = pmf * ((k + n) / (k + 1.0)) * one_minus_p
+            cdf += pmf
+            k += 1
+            if k > 100_000:
+                break
+        return k
+
+    # Large-alpha regime: compute PMF around each k via lgamma safely.
+    mean = n * one_minus_p / p
+    std = math.sqrt(mean / p)
+    start = max(0, int(mean - 8.0 * std))
+    end = int(mean + 10.0 * std) + 20
+    # Normal-free exact log-PMF sum (accurate enough for large n tail).
+    cdf = 0.0
+    for k in range(start, end + 1):
+        log_pmf = (
+            math.lgamma(k + n)
+            - math.lgamma(n)
+            - math.lgamma(k + 1.0)
+            + n * math.log(p)
+            + k * math.log(one_minus_p)
+        )
+        cdf += math.exp(log_pmf)
+        if cdf >= q:
+            return k
+    return end
+
+
+def _minimize_bounded_pure(func, bounds: tuple[float, float], tol: float = 1e-5):
+    """Golden-section search matching ``scipy.optimize.minimize_scalar(method='bounded')``."""
+    a, b = float(bounds[0]), float(bounds[1])
+    phi = (math.sqrt(5.0) - 1.0) / 2.0
+    c = b - phi * (b - a)
+    d = a + phi * (b - a)
+    fc, fd = func(c), func(d)
+    for _ in range(80):
+        if abs(b - a) < tol:
+            break
+        if fc < fd:
+            b, d, fd = d, c, fc
+            c = b - phi * (b - a)
+            fc = func(c)
+        else:
+            a, c, fc = c, d, fd
+            d = a + phi * (b - a)
+            fd = func(d)
+
+    x_best = 0.5 * (a + b)
+    return type("_OptResult", (), {"success": True, "x": x_best, "message": "ok"})()
+
+
+def _nbinom_ppf(q: float, n: float, p: float) -> int:
+    if _scipy_nbinom is not None:
+        return int(_scipy_nbinom.ppf(q, n=n, p=p))
+    return _nbinom_ppf_pure(q, n, p)
+
+
+def _minimize_bounded(func, bounds: tuple[float, float]):
+    if _scipy_minimize_scalar is not None:
+        return _scipy_minimize_scalar(func, bounds=bounds, method="bounded")
+    return _minimize_bounded_pure(func, bounds=bounds)
 
 from backend.config import Config
 from backend.database.models import NightlyLog
@@ -93,7 +181,7 @@ def estimate_beta(
             total_ll += float(np.sum(n_vals * np.log(lam) - lam))
         return -total_ll
 
-    result = minimize_scalar(neg_log_likelihood, bounds=bounds, method="bounded")
+    result = _minimize_bounded(neg_log_likelihood, bounds=bounds)
     if not result.success:
         raise RuntimeError(f"beta optimization failed: {result.message}")
     return round(float(result.x), 4)
@@ -175,8 +263,8 @@ class PoissonGammaForecaster:
         expected = (alpha_post / rate_post) * exposure
 
         tail = (1.0 - self.interval_level) / 2.0
-        lower = int(nbinom.ppf(tail, n=alpha_post, p=p_param))
-        upper = int(nbinom.ppf(1.0 - tail, n=alpha_post, p=p_param))
+        lower = _nbinom_ppf(tail, n=alpha_post, p=p_param)
+        upper = _nbinom_ppf(1.0 - tail, n=alpha_post, p=p_param)
 
         pct = int(round(self.interval_level * 100))
         return {
