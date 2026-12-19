@@ -110,13 +110,15 @@ def score_hotspot(
 
     priority_score = (c_val * p_val * v_weight) / (1.0 + t_eff)
     confidence = hotspot.get("confidence", "unknown")
+    source = str(hotspot.get("source", "reports"))
 
-    return {
+    result: dict[str, Any] = {
         "hotspot_id": hotspot.get("hotspot_id"),
         "zone_id": hotspot.get("zone_id"),
         "location": hotspot.get("location"),
         "latitude": hotspot.get("latitude"),
         "longitude": hotspot.get("longitude"),
+        "source": source,
         "priority_score": round(priority_score, 4),
         "components": {
             "C": round(c_val, 4),
@@ -135,6 +137,15 @@ def score_hotspot(
         "rank_adjustment_reason": None,
         "is_synthetic": bool(hotspot.get("is_synthetic", False)),
     }
+
+    if "lower_80" in hotspot and "upper_80" in hotspot:
+        result["lower_80"] = hotspot["lower_80"]
+        result["upper_80"] = hotspot["upper_80"]
+        result["interval_level"] = hotspot.get("interval_level", 0.8)
+    if hotspot.get("note"):
+        result["note"] = hotspot["note"]
+
+    return result
 
 
 def rank_hotspots(

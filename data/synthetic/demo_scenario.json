@@ -1,0 +1,44 @@
+[
+  {
+    "report_id": "demo_rep_001",
+    "zone_id": "zone_aiims_flyover",
+    "location": "AIIMS Flyover",
+    "latitude": 28.56720,
+    "longitude": 77.21000,
+    "min_people": 10,
+    "max_people": 10,
+    "children": true,
+    "elderly": false,
+    "disability": false,
+    "timestamp": "2026-12-17T18:10:00Z",
+    "is_synthetic": true
+  },
+  {
+    "report_id": "demo_rep_002",
+    "zone_id": "zone_aiims_flyover",
+    "location": "AIIMS Flyover",
+    "latitude": 28.56742,
+    "longitude": 77.21024,
+    "min_people": 12,
+    "max_people": 12,
+    "children": false,
+    "elderly": true,
+    "disability": false,
+    "timestamp": "2026-12-17T18:35:00Z",
+    "is_synthetic": true
+  },
+  {
+    "report_id": "demo_rep_003",
+    "zone_id": "zone_aiims_flyover",
+    "location": "AIIMS Flyover",
+    "latitude": 28.56701,
+    "longitude": 77.20979,
+    "min_people": 9,
+    "max_people": 9,
+    "children": false,
+    "elderly": false,
+    "disability": false,
+    "timestamp": "2026-12-17T19:05:00Z",
+    "is_synthetic": true
+  }
+]

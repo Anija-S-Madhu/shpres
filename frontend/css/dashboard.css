@@ -705,6 +705,14 @@
   border-bottom: none;
 }
 
+.data-table tbody tr.row-forecast-only {
+  background: rgba(142, 200, 255, 0.055);
+}
+
+.data-table tbody tr.row-forecast-only:hover {
+  background: rgba(142, 200, 255, 0.1);
+}
+
 .rank-pill {
   display: inline-grid;
   place-items: center;

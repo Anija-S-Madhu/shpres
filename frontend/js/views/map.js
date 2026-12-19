@@ -24,10 +24,11 @@ export function renderMap(container, state) {
   const rankedList = priority?.ranked_hotspots || [];
 
   const rankById = new Map(rankedList.map((r) => [r.hotspot_id, r]));
-  const points = hotspotList.map((hs) => {
+  const reportPoints = hotspotList.map((hs) => {
     const ranked = rankById.get(hs.hotspot_id) || {};
     return {
       ...hs,
+      source: ranked.source || hs.source || "reports",
       rank: ranked.rank ?? 99,
       priority_score: ranked.priority_score ?? 0,
       has_vulnerability:
@@ -36,6 +37,31 @@ export function renderMap(container, state) {
       uncertain: ranked.uncertain ?? false,
     };
   });
+
+  // Include forecast_only hotspots from /api/priority (zones with no reports tonight).
+  const reportIds = new Set(hotspotList.map((h) => h.hotspot_id));
+  const forecastOnlyPoints = rankedList
+    .filter((r) => r.source === "forecast_only" && !reportIds.has(r.hotspot_id))
+    .map((r) => ({
+      hotspot_id: r.hotspot_id,
+      location: r.location,
+      zone_id: r.zone_id,
+      latitude: r.latitude,
+      longitude: r.longitude,
+      expected_people: r.components?.P ?? 0,
+      min_people: r.lower_80 ?? r.components?.P ?? 0,
+      max_people: r.upper_80 ?? r.components?.P ?? 0,
+      report_count: 0,
+      confidence: r.confidence || "low",
+      source: "forecast_only",
+      rank: r.rank ?? 99,
+      priority_score: r.priority_score ?? 0,
+      has_vulnerability: false,
+      low_confidence: true,
+      uncertain: Boolean(r.uncertain),
+    }));
+
+  const points = [...reportPoints, ...forecastOnlyPoints];
 
   if (points.length === 0) {
     container.innerHTML = `
@@ -104,22 +130,34 @@ export function renderMap(container, state) {
       const cx = projectX(Number(p.longitude));
       const cy = projectY(Number(p.latitude));
       const r = radiusFor(Number(p.expected_people || 1));
-      const color = rankColor(p.rank, points.length);
+      const isForecastOnly = p.source === "forecast_only";
+      const color = isForecastOnly ? "#8ec8ff" : rankColor(p.rank, points.length);
       const vulnRing = p.has_vulnerability
         ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 6).toFixed(1)}"
                    fill="none" stroke="rgba(255,244,216,0.78)" stroke-width="1.8" opacity="0.9" />`
         : "";
-      const dashAttr = p.low_confidence ? 'stroke-dasharray="4 3"' : "";
-      const strokeColor = p.low_confidence ? "#ffe2a6" : "rgba(255,255,255,0.85)";
+      const dashAttr = isForecastOnly
+        ? 'stroke-dasharray="2 3"'
+        : p.low_confidence
+          ? 'stroke-dasharray="4 3"'
+          : "";
+      const strokeColor = isForecastOnly
+        ? "#8ec8ff"
+        : p.low_confidence
+          ? "#ffe2a6"
+          : "rgba(255,255,255,0.85)";
+      const fillOpacity = isForecastOnly ? "0.26" : "0.72";
+      const labelColor = isForecastOnly ? "#e8f4ff" : "#020b1f";
+      const labelText = isForecastOnly ? `E${p.rank}` : `${p.rank}`;
       return `
         <g class="map-node" tabindex="0" data-hotspot-id="${escapeHtml(p.hotspot_id)}"
-           aria-label="${escapeHtml(p.location)}, rank ${p.rank}, ${p.expected_people} expected people">
+           aria-label="${escapeHtml(p.location)}, rank ${p.rank}, ${p.expected_people} expected people${isForecastOnly ? ' (forecast estimate only)' : ''}">
           ${vulnRing}
           <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"
-                  fill="${color}" fill-opacity="0.72"
-                  stroke="${strokeColor}" stroke-width="1.8" ${dashAttr} />
+                  fill="${color}" fill-opacity="${fillOpacity}"
+                  stroke="${strokeColor}" stroke-width="${isForecastOnly ? '2.0' : '1.8'}" ${dashAttr} />
           <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle"
-                fill="#020b1f" font-size="11" font-weight="700">${p.rank}</text>
+                fill="${labelColor}" font-size="${isForecastOnly ? '10' : '11'}" font-weight="700">${labelText}</text>
         </g>
       `;
     })
@@ -201,6 +239,10 @@ export function renderMap(container, state) {
           <span>Dashed outline = low confidence (1 report)</span>
         </div>
         <div class="legend-item">
+          <span class="legend-swatch" style="background: rgba(142,200,255,0.26); border: 2px dotted #8ec8ff;"></span>
+          <span>Forecast-only estimate (no reports tonight)</span>
+        </div>
+        <div class="legend-item">
           <span class="legend-swatch" style="background: #7fe0b6; border-radius: 3px; transform: rotate(45deg) scale(0.72); border: 1.5px solid #020b1f;"></span>
           <span>Shelter with free beds (diamond)</span>
         </div>
@@ -231,17 +273,23 @@ export function renderMap(container, state) {
     if (!p) return;
 
     const flags = [];
-    if (p.children) flags.push('<span class="chip chip-severe">children</span>');
-    if (p.elderly) flags.push('<span class="chip chip-high">elderly</span>');
-    if (p.disability) flags.push('<span class="chip chip-moderate">disability</span>');
-    if (p.low_confidence) flags.push('<span class="chip chip-moderate">low confidence</span>');
-    if (flags.length === 0) flags.push('<span class="chip chip-none">no flags</span>');
+    if (p.source === "forecast_only") {
+      flags.push('<span class="badge badge-estimate">estimate</span>');
+      flags.push('<span class="chip chip-info">forecast only</span>');
+      flags.push('<span class="chip chip-moderate">uncertain</span>');
+    } else {
+      if (p.children) flags.push('<span class="chip chip-severe">children</span>');
+      if (p.elderly) flags.push('<span class="chip chip-high">elderly</span>');
+      if (p.disability) flags.push('<span class="chip chip-moderate">disability</span>');
+      if (p.low_confidence) flags.push('<span class="chip chip-moderate">low confidence</span>');
+      if (flags.length === 0) flags.push('<span class="chip chip-none">no flags</span>');
+    }
 
     tooltip.innerHTML = `
       <h4>${escapeHtml(p.location)}</h4>
       <div class="map-tooltip-row"><span>Priority rank</span><strong>#${p.rank} (${Number(p.priority_score).toFixed(3)})</strong></div>
-      <div class="map-tooltip-row"><span>Expected people</span><strong>${Number(p.expected_people).toFixed(1)} (${p.min_people}–${p.max_people})</strong></div>
-      <div class="map-tooltip-row"><span>Reports</span><span>${p.report_count} (${escapeHtml(p.confidence)})</span></div>
+      <div class="map-tooltip-row"><span>${p.source === "forecast_only" ? "Forecast (est.)" : "Expected people"}</span><strong>${Number(p.expected_people).toFixed(1)} (${p.min_people}–${p.max_people})</strong></div>
+      <div class="map-tooltip-row"><span>Source</span><span>${escapeHtml(p.source)} (${escapeHtml(p.confidence)})</span></div>
       <div class="map-tooltip-row"><span>Coords</span><span>${Number(p.latitude).toFixed(4)}, ${Number(p.longitude).toFixed(4)}</span></div>
       <div class="map-tooltip-flags">${flags.join("")}</div>
     `;

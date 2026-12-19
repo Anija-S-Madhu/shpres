@@ -170,6 +170,7 @@ def _aggregate_cluster(
         "elderly": any(r.elderly for r in cluster_reports),
         "disability": any(r.disability for r in cluster_reports),
         "confidence": _confidence_label(count),
+        "source": "reports",
         "is_synthetic": any(r.is_synthetic for r in cluster_reports),
     }
 

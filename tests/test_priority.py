@@ -160,6 +160,53 @@ def test_api_priority_simulated_endpoint(client):
     assert data["is_synthetic"] is True
     assert len(data["ranked_hotspots"]) > 0
     assert data["ranked_hotspots"][0]["rank"] == 1
+    assert all(item["source"] in ("reports", "forecast_only") for item in data["ranked_hotspots"])
 
     bad = client.get("/api/priority?simulate_temp_c=999")
     assert bad.status_code == 400
+
+
+def test_api_priority_adds_forecast_only_hotspots_for_unreported_zones(tmp_path):
+    import json
+    import shutil
+    from pathlib import Path
+
+    data_copy = tmp_path / "data"
+    data_copy.mkdir()
+    src = Path(__file__).resolve().parents[1] / "data" / "synthetic"
+    for name in ("shelters.json", "teams.json", "nightly_logs.json"):
+        shutil.copy(src / name, data_copy / name)
+
+    # Drop ALL reports for zone_nizamuddin on the latest night (2026-12-17).
+    reports = json.loads((src / "reports.json").read_text(encoding="utf-8"))
+    filtered = [
+        r for r in reports
+        if not (r["zone_id"] == "zone_nizamuddin" and r["timestamp"].startswith("2026-12-17"))
+    ]
+    (data_copy / "reports.json").write_text(json.dumps(filtered), encoding="utf-8")
+
+    class IsolatedCfg(TestingConfig):
+        DATA_DIR = str(data_copy)
+
+    app = create_app(IsolatedCfg)
+    with app.test_client() as test_client:
+        resp = test_client.get("/api/priority?simulate_temp_c=3&night=2026-12-17")
+
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data["forecast_only_count"] == 1
+    assert data["report_hotspot_count"] >= 1
+
+    fc_items = [h for h in data["ranked_hotspots"] if h["source"] == "forecast_only"]
+    assert len(fc_items) == 1
+    item = fc_items[0]
+    assert item["zone_id"] == "zone_nizamuddin"
+    assert item["confidence"] == "low"
+    assert item["low_confidence"] is True
+    assert item["uncertain"] is True
+    assert item["unknown_flags"] == ["children", "elderly", "disability"]
+    assert item["lower_80"] <= item["components"]["P"] <= item["upper_80"]
+    assert item["components"]["V"] > 1.0  # Partial unknown vulnerability weight applied
+
+    report_items = [h for h in data["ranked_hotspots"] if h["source"] == "reports"]
+    assert len(report_items) >= 1

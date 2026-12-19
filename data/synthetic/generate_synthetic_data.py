@@ -233,7 +233,7 @@ def build_synthetic_datasets(
             )
             log_counter += 1
 
-            num_reports = int(rng.integers(1, 4))  # 1 to 3 noisy reports per zone/night
+            num_reports = int(rng.integers(2, 5))  # 2 to 4 noisy reports per zone/night
             for _ in range(num_reports):
                 noise_scale = max(1.5, 0.15 * actual_people)
                 noisy_center = max(0, int(round(actual_people + rng.normal(0.0, noise_scale))))
@@ -242,12 +242,13 @@ def build_synthetic_datasets(
                 min_people = max(0, noisy_center - spread_low)
                 max_people = noisy_center + spread_high
 
+                # Realistic ~40-70 m spread around a landmark (e.g. same flyover/station).
                 lat = round(
-                    _clamp(zone["latitude"] + float(rng.normal(0.0, 0.002)), DELHI_LAT_MIN, DELHI_LAT_MAX),
+                    _clamp(zone["latitude"] + float(rng.normal(0.0, 0.00045)), DELHI_LAT_MIN, DELHI_LAT_MAX),
                     6,
                 )
                 lon = round(
-                    _clamp(zone["longitude"] + float(rng.normal(0.0, 0.002)), DELHI_LON_MIN, DELHI_LON_MAX),
+                    _clamp(zone["longitude"] + float(rng.normal(0.0, 0.00045)), DELHI_LON_MIN, DELHI_LON_MAX),
                     6,
                 )
 

@@ -9,3 +9,7 @@ To regenerate deterministically (default seed `2026`):
 ```powershell
 python data/synthetic/generate_synthetic_data.py
 ```
+
+## Change Log
+- **Fix 1 (Synthetic Report Jitter)**: Reduced coordinate jitter from `sigma=0.002°` (~220 m) to `sigma=0.00045°` (~40–70 m typical spread around a flyover/landmark) and increased report frequency from `1–3` to `2–4` reports per zone per night (seed `2026` unchanged).
+- Added `demo_scenario.json` (`is_synthetic: true`): 3 closely spaced reports (`10`, `12`, `9` people) within ~60 m demonstrating median aggregation (`10.0` expected people, not sum `31`).

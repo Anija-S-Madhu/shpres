@@ -32,7 +32,15 @@ def test_synthetic_files_exist_and_are_valid():
     assert len(shelters) == 6
     assert len(teams) == 5
     assert len(logs) == len(ZONES) * NUM_NIGHTS
-    assert len(ZONES) * NUM_NIGHTS <= len(reports) <= len(ZONES) * NUM_NIGHTS * 3
+    assert len(ZONES) * NUM_NIGHTS * 2 <= len(reports) <= len(ZONES) * NUM_NIGHTS * 4
+
+    demo_path = SYNTHETIC_DIR / "demo_scenario.json"
+    assert demo_path.exists(), "Missing demo_scenario.json"
+    demo_reports = json.loads(demo_path.read_text(encoding="utf-8"))
+    assert len(demo_reports) == 3
+    for record in demo_reports:
+        validated = validate_report(record)
+        assert validated.is_synthetic is True
 
     for record in reports:
         validated = validate_report(record)

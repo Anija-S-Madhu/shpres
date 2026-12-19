@@ -11,6 +11,13 @@ function escapeHtml(value) {
 }
 
 function whyThisRank(item) {
+  if (item.source === "forecast_only") {
+    const interval =
+      item.lower_80 !== undefined && item.upper_80 !== undefined
+        ? ` (80% interval: ${item.lower_80}–${item.upper_80})`
+        : "";
+    return `Forecast estimate only — no reports tonight${interval}. Flags unknown (partial weight applied).`;
+  }
   if (item.rank_adjusted && item.rank_adjustment_reason) {
     return item.rank_adjustment_reason;
   }
@@ -29,9 +36,16 @@ export function renderPriority(container, state) {
   const rowsHtml = rows
     .map((item) => {
       const c = item.components || {};
+      const isForecastOnly = item.source === "forecast_only";
       const formula = `${Number(c.C ?? 0).toFixed(2)} × ${Number(c.P ?? 0).toFixed(1)} × ${Number(c.V ?? 1).toFixed(2)} / (1 + ${Number(c.T_minutes ?? 0).toFixed(0)})`;
 
       const chips = [];
+      if (isForecastOnly) {
+        chips.push('<span class="badge badge-estimate">estimate</span>');
+        chips.push('<span class="chip chip-info">forecast only</span>');
+      } else {
+        chips.push('<span class="chip chip-none">reports</span>');
+      }
       chips.push(
         `<span class="chip ${item.low_confidence ? "chip-moderate" : "chip-none"}">${escapeHtml(item.confidence)} conf</span>`
       );
@@ -49,12 +63,13 @@ export function renderPriority(container, state) {
       }
 
       return `
-        <tr>
+        <tr class="${isForecastOnly ? "row-forecast-only" : ""}">
           <td>
             <span class="rank-pill ${item.rank <= 3 ? "rank-top" : ""}">${item.rank}</span>
           </td>
           <td>
             <strong style="color: #fffaf0;">${escapeHtml(item.location)}</strong>
+            ${isForecastOnly ? ' <span class="badge badge-estimate" style="margin-left:0.3rem;">estimate</span>' : ""}
             <div style="font-size: 0.74rem; color: var(--ink-muted); margin-top: 0.15rem;">
               ${escapeHtml(item.zone_id || "")}
             </div>

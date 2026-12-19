@@ -165,3 +165,23 @@ def test_synthetic_data_clustering_quality_ari():
     sep_ari = _adjusted_rand_index(y_true, y_pred)
     print(f"[SYNTHETIC] Well-separated zones DBSCAN ARI (eps=150m): {sep_ari:.4f}")
     assert sep_ari == 1.0
+
+
+def test_demo_scenario_merges_three_reports_to_median():
+    import json
+    from pathlib import Path
+    from backend.utils.validators import validate_report
+
+    demo_path = Path(__file__).resolve().parents[1] / "data" / "synthetic" / "demo_scenario.json"
+    raw = json.loads(demo_path.read_text(encoding="utf-8"))
+    reports = [validate_report(item) for item in raw]
+
+    hotspots = cluster_reports(reports, eps_meters=150.0)
+    assert len(hotspots) == 1
+    hs = hotspots[0]
+    assert hs["source"] == "reports"
+    assert hs["report_count"] == 3
+    assert hs["confidence"] == "high"
+    # Counts are (10, 12, 9) -> median is 10.0 (NOT sum 31!)
+    assert hs["expected_people"] == 10.0
+    assert hs["is_synthetic"] is True
