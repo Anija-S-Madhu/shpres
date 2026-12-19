@@ -1,0 +1,419 @@
+/* Landing Page Layout — Single Continuous Image with Side-to-Center Mask Reveal */
+
+@property --reach {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Exact outer navy of hands.png so there is zero rectangle or brightness step */
+  background-color: #031020;
+  background-image: linear-gradient(180deg, #031020 0%, #031020 82%, transparent 100%);
+  --clasp-x: 50%;
+  --clasp-y: 52%;
+}
+
+/* Full-bleed stage holding ONE continuous <img> element + top/bottom 15% feather */
+.hands-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 15%,
+    #000 85%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 15%,
+    #000 85%,
+    transparent 100%
+  );
+}
+
+/*
+ * Single continuous photo revealed smoothly from both side edges toward the clasp.
+ * Union (add) of mirrored left + right gradients guarantees stops NEVER cross
+ * and the center smoothly reaches 100% opaque with zero seam or darkening.
+ */
+.hands-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+
+  --reach: 0%;
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      #000 0%,
+      #000 var(--reach),
+      transparent calc(var(--reach) + 12%)
+    ),
+    linear-gradient(
+      270deg,
+      #000 0%,
+      #000 var(--reach),
+      transparent calc(var(--reach) + 12%)
+    );
+  -webkit-mask-composite: source-over;
+  mask-image:
+    linear-gradient(
+      90deg,
+      #000 0%,
+      #000 var(--reach),
+      transparent calc(var(--reach) + 12%)
+    ),
+    linear-gradient(
+      270deg,
+      #000 0%,
+      #000 var(--reach),
+      transparent calc(var(--reach) + 12%)
+    );
+  mask-composite: add;
+
+  animation: reveal-hands 3s cubic-bezier(0.22, 0.85, 0.3, 1) 120ms forwards;
+}
+
+@keyframes reveal-hands {
+  0% {
+    --reach: 0%;
+    transform: scale(1.04);
+  }
+  100% {
+    --reach: 55%;
+    transform: scale(1);
+  }
+}
+
+/* Fallback for browsers without @property support: clean opacity fade-in */
+.no-at-property .hands-image {
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0;
+  animation: fade-fallback 2.2s ease-out 120ms forwards;
+}
+
+@keyframes fade-fallback {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Soft navy patch over bottom-right Gemini sparkle watermark (positioned dynamically in JS) */
+.watermark-patch {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse 85% 85% at 55% 55%,
+    #031020 0%,
+    #021020 62%,
+    rgba(2, 16, 32, 0.9) 80%,
+    transparent 100%
+  );
+}
+
+/* Radial glow anchored at the exact clasp point (closest-side eliminates any ring edge) */
+.clasp-glow {
+  position: absolute;
+  left: var(--clasp-x);
+  top: var(--clasp-y);
+  width: clamp(280px, 46vw, 660px);
+  height: clamp(280px, 46vw, 660px);
+  transform: translate(-50%, -50%) scale(0.35);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    rgba(255, 248, 224, 0.72) 0%,
+    rgba(242, 180, 99, 0.34) 24%,
+    rgba(229, 183, 155, 0.14) 48%,
+    rgba(229, 183, 155, 0.04) 72%,
+    rgba(229, 183, 155, 0) 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero.contact .clasp-glow {
+  animation:
+    glow-bloom 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    glow-pulse 4.4s ease-in-out 900ms infinite;
+}
+
+@keyframes glow-bloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  100% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.94;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Title framed above clasped hands, CTA framed below */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: clamp(2.5rem, 8vh, 5.5rem) 1.5rem clamp(2.5rem, 8vh, 5rem);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7.6vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fffaf0;
+  text-shadow:
+    0 6px 28px rgba(2, 11, 31, 0.9),
+    0 0 42px rgba(255, 232, 184, 0.44);
+  opacity: 0;
+  filter: blur(18px);
+  transform: translateY(10px) scale(1.03);
+}
+
+.hero-tagline {
+  margin: 0.45rem 0 0;
+  font-size: clamp(0.82rem, 1.8vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--glow-white-gold);
+  text-shadow: 0 4px 18px rgba(2, 11, 31, 0.92);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.hero-cta {
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hero.contact .hero-title {
+  animation: title-reveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
+}
+
+.hero.contact .hero-tagline {
+  animation: fade-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) 800ms forwards;
+}
+
+.hero.contact .hero-cta {
+  animation: fade-rise 800ms cubic-bezier(0.16, 1, 0.3, 1) 1250ms forwards;
+}
+
+@keyframes title-reveal {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Missing-asset notice */
+.asset-missing {
+  position: relative;
+  z-index: 4;
+  max-width: 520px;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.asset-missing strong {
+  color: #ffd996;
+}
+
+.asset-missing code {
+  color: var(--glow-white-gold);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+}
+
+/* Three pillars section below hero (floats above snow canvas) */
+.pillars {
+  position: relative;
+  z-index: 4;
+  width: min(1120px, 92vw);
+  margin: 0 auto 3.5rem;
+  padding-top: 2rem;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.pillar-card {
+  padding: 1.85rem 1.65rem;
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+.pillar-kicker {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--glow-amber);
+}
+
+.pillar-card h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #fffaf0;
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Footer disclaimer */
+.site-footer {
+  position: relative;
+  z-index: 4;
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  padding: 1.25rem 0 2.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Reduced motion: show finished image immediately */
+@media (prefers-reduced-motion: reduce) {
+  .hands-image {
+    --reach: 55%;
+    transform: scale(1);
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero.contact .clasp-glow {
+    animation: none;
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .hero.contact .hero-title,
+  .hero.contact .hero-tagline,
+  .hero.contact .hero-cta {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Responsive: keep full arms & clasp visible on phone width */
+@media (max-width: 820px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hands-stage {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+  }
+
+  .hands-image {
+    object-fit: cover;
+    object-position: 50% 52%;
+  }
+
+  .hero-overlay {
+    padding: 4.25rem 1rem 4.25rem;
+  }
+
+  .hero-tagline {
+    letter-spacing: 0.24em;
+  }
+
+  .pillar-card {
+    padding: 1.4rem 1.25rem;
+  }
+}

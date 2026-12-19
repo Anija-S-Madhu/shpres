@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shpres Dashboard — Operations</title>
+    <link rel="stylesheet" href="./css/glass.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+  </head>
+  <body>
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.018"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="10"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="app-shell">
+      <aside class="glass-panel sidebar" id="sidebar" aria-label="Dashboard navigation">
+        <a class="brand-link" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-text">
+            <strong>Shpres</strong>
+            <span>Hands of God</span>
+          </span>
+        </a>
+
+        <nav class="nav-list" id="nav-list">
+          <button type="button" class="nav-item active" data-view="overview">
+            <span class="nav-item-left"><span class="nav-dot"></span>Overview</span>
+          </button>
+          <button type="button" class="nav-item" data-view="map">
+            <span class="nav-item-left"><span class="nav-dot"></span>Live map</span>
+          </button>
+          <button type="button" class="nav-item" data-view="insights">
+            <span class="nav-item-left"><span class="nav-dot"></span>AI insights</span>
+          </button>
+          <button type="button" class="nav-item" data-view="priority">
+            <span class="nav-item-left"><span class="nav-dot"></span>Priority queue</span>
+          </button>
+          <button type="button" class="nav-item" data-view="dispatch">
+            <span class="nav-item-left"><span class="nav-dot"></span>Team dispatch</span>
+          </button>
+          <button type="button" class="nav-item" data-view="shelters">
+            <span class="nav-item-left"><span class="nav-dot"></span>Shelters</span>
+          </button>
+          <button type="button" class="nav-item" data-view="analytics">
+            <span class="nav-item-left"><span class="nav-dot"></span>Forecast &amp; analytics</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          Decision-support prototype, not an official emergency system. In an emergency call 112.
+        </div>
+      </aside>
+
+      <div class="main-col">
+        <header class="glass-panel topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobile-menu-btn"
+              aria-label="Open navigation menu"
+            >
+              &#9776;
+            </button>
+            <div class="topbar-title">
+              <h1 id="view-title">Overview</h1>
+              <p id="view-subtitle">Cold-weather severity, demand estimates, and hotspot readiness</p>
+            </div>
+          </div>
+
+          <div class="topbar-controls">
+            <div class="badges-row" id="status-badges"></div>
+
+            <div class="sim-control" id="sim-control">
+              <label class="toggle-label" for="sim-toggle">
+                <input type="checkbox" id="sim-toggle" />
+                Simulate cold night
+              </label>
+              <div class="sim-slider-wrap" id="sim-slider-wrap" hidden>
+                <input
+                  type="range"
+                  id="sim-temp-slider"
+                  min="-2"
+                  max="15"
+                  step="0.5"
+                  value="3"
+                  aria-label="Simulated temperature in Celsius"
+                />
+                <span class="sim-temp-readout" id="sim-temp-readout">3°C</span>
+              </div>
+            </div>
+
+            <button type="button" class="glass-btn refresh-btn" id="refresh-btn">
+              Refresh
+            </button>
+          </div>
+        </header>
+
+        <main class="view-container" id="view-container" aria-live="polite"></main>
+      </div>
+    </div>
+
+    <script type="module" src="./js/dashboard.js"></script>
+  </body>
+</html>

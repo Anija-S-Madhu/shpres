@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shpres — Hands of God</title>
+    <link rel="stylesheet" href="./css/glass.css" />
+    <link rel="stylesheet" href="./css/landing.css" />
+  </head>
+  <body>
+    <!-- Progressive-enhancement liquid glass displacement filter -->
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.018"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="10"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <main class="page-layer">
+      <section class="hero" id="hero" aria-label="Shpres introduction">
+        <div class="hands-stage" id="hands-stage">
+          <img
+            src="./assets/hands.png"
+            alt="Two hands reaching from opposite sides and clasping in warm light"
+            class="hands-image"
+            id="hands-image"
+            decoding="async"
+          />
+          <!-- CSS navy patch positioned over exact rendered watermark coordinates (original file untouched) -->
+          <div class="watermark-patch" id="watermark-patch" aria-hidden="true"></div>
+          <div class="clasp-glow" id="clasp-glow" aria-hidden="true"></div>
+        </div>
+
+        <div class="glass-panel asset-missing" id="asset-missing" hidden>
+          <strong>Asset missing:</strong> expected image at
+          <code>frontend/assets/hands.png</code>. Please place your image there
+          and reload — no placeholder image has been generated.
+        </div>
+
+        <div class="hero-overlay">
+          <div class="hero-heading">
+            <h1 class="hero-title">Shpres</h1>
+            <p class="hero-tagline">Hands of God</p>
+          </div>
+          <a href="./dashboard.html" class="glass-btn hero-cta">
+            Enter dashboard
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="pillars" aria-label="How Shpres works">
+        <div class="pillars-grid">
+          <article class="glass-panel glass-refract pillar-card">
+            <span class="pillar-kicker">01 &middot; Predict</span>
+            <h2>Predict</h2>
+            <p>
+              Combines live weather forecasts and historical zone logs to estimate
+              nightly outreach demand with uncertainty intervals.
+            </p>
+          </article>
+
+          <article class="glass-panel glass-refract pillar-card">
+            <span class="pillar-kicker">02 &middot; Prioritize</span>
+            <h2>Prioritize</h2>
+            <p>
+              Ranks clustered hotspots transparently by cold severity, expected
+              count, vulnerability, and capped travel time.
+            </p>
+          </article>
+
+          <article class="glass-panel glass-refract pillar-card">
+            <span class="pillar-kicker">03 &middot; Dispatch</span>
+            <h2>Dispatch</h2>
+            <p>
+              Proposes capacity-checked team and shelter assignments that always
+              await explicit human approval before dispatch.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-layer site-footer">
+      Decision-support prototype, not an official emergency system. In an emergency call 112.
+    </footer>
+
+    <script type="module" src="./js/landing.js"></script>
+  </body>
+</html>
