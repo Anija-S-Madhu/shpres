@@ -1,0 +1,212 @@
+[
+  {
+    "id": "lbl_01",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "AIIMS Flyover ke neeche 10-12 log hain, 2 bachche bhi hain.",
+    "expected": {"zone_id": "zone_aiims_flyover", "min_people": 10, "max_people": 12, "children": true, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_02",
+    "language": "english",
+    "ambiguous": false,
+    "text": "Spotted 6 to 8 people outside Kashmere Gate metro, one elderly man shivering.",
+    "expected": {"zone_id": "zone_kashmere_gate", "min_people": 6, "max_people": 8, "children": false, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_03",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "ISBT ke paas 15 log sote hue mile, unmein ek bujurg aur ek divyang hain.",
+    "expected": {"zone_id": "zone_isbt", "min_people": 15, "max_people": 15, "children": false, "elderly": true, "disability": true, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_04",
+    "language": "english",
+    "ambiguous": false,
+    "text": "Around 20-25 people near Old Delhi Railway Station entrance, several children present.",
+    "expected": {"zone_id": "zone_old_delhi_station", "min_people": 20, "max_people": 25, "children": true, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_05",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Purani Dilli station ke bahar 18 se 22 log hain, koi bachcha nahi dikha.",
+    "expected": {"zone_id": "zone_old_delhi_station", "min_people": 18, "max_people": 22, "children": false, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_06",
+    "language": "english",
+    "ambiguous": false,
+    "text": "9 individuals near Anand Vihar terminal gate 2, two look elderly.",
+    "expected": {"zone_id": "zone_anand_vihar", "min_people": 9, "max_people": 9, "children": false, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_07",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Anand Vihar ISBT ke samne 12-16 log hain, thand bahut hai, wheelchair par ek vyakti.",
+    "expected": {"zone_id": "zone_anand_vihar", "min_people": 12, "max_people": 16, "children": false, "elderly": false, "disability": true, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_08",
+    "language": "english",
+    "ambiguous": false,
+    "text": "Saw 4 people at Nizamuddin station underpass. No children or elderly visible.",
+    "expected": {"zone_id": "zone_nizamuddin", "min_people": 4, "max_people": 4, "children": false, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_09",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Hazrat Nizamuddin ke paas 7-10 log hain, bachche aur bujurg dono hain.",
+    "expected": {"zone_id": "zone_nizamuddin", "min_people": 7, "max_people": 10, "children": true, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_10",
+    "language": "english",
+    "ambiguous": false,
+    "text": "11-14 people sleeping near Sarai Kale Khan bus stand, one person has a mobility disability.",
+    "expected": {"zone_id": "zone_sarai_kale_khan", "min_people": 11, "max_people": 14, "children": false, "elderly": false, "disability": true, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_11",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Sarai Kale Khan mein 5 log baithe hain, ek chhota bachcha bhi saath hai.",
+    "expected": {"zone_id": "zone_sarai_kale_khan", "min_people": 5, "max_people": 5, "children": true, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_12",
+    "language": "english",
+    "ambiguous": false,
+    "text": "Connaught Place outer circle has 3-5 people tonight, no obvious vulnerabilities.",
+    "expected": {"zone_id": "zone_connaught_place", "min_people": 3, "max_people": 5, "children": false, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_13",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Rajiv Chowk CP ke paas 8 log hain, 2 dada ji jaise bujurg hain.",
+    "expected": {"zone_id": "zone_connaught_place", "min_people": 8, "max_people": 8, "children": false, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_14",
+    "language": "english",
+    "ambiguous": false,
+    "text": "14 people outside AIIMS metro gate, including children and elderly.",
+    "expected": {"zone_id": "zone_aiims_flyover", "min_people": 14, "max_people": 14, "children": true, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_15",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Kashmiri Gate ke park mein 10-13 log hain, ek disabled uncle bhi hain.",
+    "expected": {"zone_id": "zone_kashmere_gate", "min_people": 10, "max_people": 13, "children": false, "elderly": true, "disability": true, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_16",
+    "language": "english",
+    "ambiguous": false,
+    "text": "About 16-20 people by ISBT pavement, very windy, families with young kids.",
+    "expected": {"zone_id": "zone_isbt", "min_people": 16, "max_people": 20, "children": true, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_17",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Old Delhi footpath pe 22 log hain, koi divyang nahi, 3 bujurg hain.",
+    "expected": {"zone_id": "zone_old_delhi_station", "min_people": 22, "max_people": 22, "children": false, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_18",
+    "language": "english",
+    "ambiguous": false,
+    "text": "7 to 9 people under AIIMS flyover pillar, all look healthy adults.",
+    "expected": {"zone_id": "zone_aiims_flyover", "min_people": 7, "max_people": 9, "children": false, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_19",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "Anand Vihar side pe 6 log hain, ek aurat aur 2 bachche hain.",
+    "expected": {"zone_id": "zone_anand_vihar", "min_people": 6, "max_people": 6, "children": true, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_20",
+    "language": "english",
+    "ambiguous": false,
+    "text": "Nizamuddin dargah road has 13-17 people tonight, elderly woman needs blanket.",
+    "expected": {"zone_id": "zone_nizamuddin", "min_people": 13, "max_people": 17, "children": false, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_21",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "SKK crossing ke paas 19-21 log hain, bachche aur ek divyang ladka hai.",
+    "expected": {"zone_id": "zone_sarai_kale_khan", "min_people": 19, "max_people": 21, "children": true, "elderly": false, "disability": true, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_22",
+    "language": "english",
+    "ambiguous": false,
+    "text": "2 people spotted near Connaught Place inner circle, both seem elderly.",
+    "expected": {"zone_id": "zone_connaught_place", "min_people": 2, "max_people": 2, "children": false, "elderly": true, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_23",
+    "language": "hinglish",
+    "ambiguous": false,
+    "text": "ISBT exit gate par 12 log hain, sabhi adult lag rahe hain.",
+    "expected": {"zone_id": "zone_isbt", "min_people": 12, "max_people": 12, "children": false, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_24",
+    "language": "english",
+    "ambiguous": false,
+    "text": "11 people near Kashmere Gate subway, one person using crutches.",
+    "expected": {"zone_id": "zone_kashmere_gate", "min_people": 11, "max_people": 11, "children": false, "elderly": false, "disability": true, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_25",
+    "language": "hinglish",
+    "ambiguous": true,
+    "text": "Dwarka sector 10 metro ke bahar 8-10 log hain, bachche bhi hain.",
+    "expected": {"zone_id": null, "min_people": 8, "max_people": 10, "children": true, "elderly": false, "disability": false, "needs_manual_review": true}
+  },
+  {
+    "id": "lbl_26",
+    "language": "english",
+    "ambiguous": true,
+    "text": "Several people huddled near ISBT tonight, very cold, send help quickly.",
+    "expected": {"zone_id": "zone_isbt", "min_people": null, "max_people": null, "children": false, "elderly": false, "disability": false, "needs_manual_review": true}
+  },
+  {
+    "id": "lbl_27",
+    "language": "hinglish",
+    "ambiguous": true,
+    "text": "Rohini ke paas bahut log hain, exact count pata nahi.",
+    "expected": {"zone_id": null, "min_people": null, "max_people": null, "children": false, "elderly": false, "disability": false, "needs_manual_review": true}
+  },
+  {
+    "id": "lbl_28",
+    "language": "english",
+    "ambiguous": true,
+    "text": "Maybe 5 or more people behind the market near AIIMS, hard to see in the dark.",
+    "expected": {"zone_id": "zone_aiims_flyover", "min_people": 5, "max_people": 5, "children": false, "elderly": false, "disability": false, "needs_manual_review": false}
+  },
+  {
+    "id": "lbl_29",
+    "language": "hinglish",
+    "ambiguous": true,
+    "text": "Flyover ke neeche 6-8 log hain, location confirm nahi hai.",
+    "expected": {"zone_id": null, "min_people": 6, "max_people": 8, "children": false, "elderly": false, "disability": false, "needs_manual_review": true}
+  },
+  {
+    "id": "lbl_30",
+    "language": "english",
+    "ambiguous": true,
+    "text": "Saw 10 people at Noida City Centre bus stop, two elderly.",
+    "expected": {"zone_id": null, "min_people": 10, "max_people": 10, "children": false, "elderly": true, "disability": false, "needs_manual_review": true}
+  }
+]
