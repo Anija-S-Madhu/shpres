@@ -1,13 +1,21 @@
-"""Report ingestion service combining Bedrock extraction with zone lookup."""
+"""Report ingestion service using rule-based parsing (default) or optional Bedrock.
+
+When ``BEDROCK_ENABLED`` is false (the default), NO Bedrock client is created and
+NO Bedrock call is made. Rule-based output is always tagged
+``extraction_method="rule_based"`` and is never labelled AI-generated.
+"""
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Any
 from uuid import uuid4
 
+from backend.config import Config
 from backend.database.repositories import DataRepository, get_repository
 from backend.services.bedrock_service import extract_report
+from backend.services.report_parser import parse_report_rule_based
 from backend.utils.exceptions import ValidationError
 from backend.utils.validators import validate_report
 
@@ -24,28 +32,34 @@ KNOWN_ZONES: tuple[dict[str, Any], ...] = (
         "location": "Old Delhi Railway Station",
         "latitude": 28.6619,
         "longitude": 77.2274,
-        "aliases": ("old delhi railway station", "old delhi", "purani dilli", "delhi junction"),
+        "aliases": (
+            "old delhi railway station",
+            "old delhi station",
+            "old delhi",
+            "purani dilli",
+            "delhi junction",
+        ),
     },
     {
         "zone_id": "zone_isbt",
         "location": "ISBT",
         "latitude": 28.6667,
         "longitude": 77.2323,
-        "aliases": ("isbt", "maharana pratap isbt"),
+        "aliases": ("maharana pratap isbt", "isbt"),
     },
     {
         "zone_id": "zone_anand_vihar",
         "location": "Anand Vihar",
         "latitude": 28.6469,
         "longitude": 77.3164,
-        "aliases": ("anand vihar", "anand vihar isbt", "anand vihar terminal"),
+        "aliases": ("anand vihar isbt", "anand vihar terminal", "anand vihar"),
     },
     {
         "zone_id": "zone_nizamuddin",
         "location": "Nizamuddin",
         "latitude": 28.5877,
         "longitude": 77.2512,
-        "aliases": ("nizamuddin", "hazrat nizamuddin", "nizamuddin station"),
+        "aliases": ("hazrat nizamuddin", "nizamuddin station", "nizamuddin"),
     },
     {
         "zone_id": "zone_sarai_kale_khan",
@@ -59,7 +73,7 @@ KNOWN_ZONES: tuple[dict[str, Any], ...] = (
         "location": "AIIMS Flyover",
         "latitude": 28.5672,
         "longitude": 77.2100,
-        "aliases": ("aiims flyover", "aiims", "aiims metro"),
+        "aliases": ("aiims flyover", "aiims metro", "aiims"),
     },
     {
         "zone_id": "zone_connaught_place",
@@ -70,21 +84,34 @@ KNOWN_ZONES: tuple[dict[str, Any], ...] = (
     },
 )
 
+# Pre-sort aliases longest-first so "anand vihar isbt" matches Anand Vihar rather than ISBT.
+_SORTED_ALIASES: list[tuple[str, dict[str, Any]]] = sorted(
+    ((alias, zone) for zone in KNOWN_ZONES for alias in zone["aliases"]),
+    key=lambda pair: -len(pair[0]),
+)
+
+
+def _bedrock_enabled(config: Any) -> bool:
+    if isinstance(config, dict):
+        return bool(config.get("BEDROCK_ENABLED", Config.BEDROCK_ENABLED))
+    if config is not None:
+        return bool(getattr(config, "BEDROCK_ENABLED", Config.BEDROCK_ENABLED))
+    return bool(Config.BEDROCK_ENABLED)
+
 
 def resolve_zone(location_text: str) -> dict[str, Any] | None:
-    """Match free-text location to a known Shpres zone, or return None."""
+    """Match free-text location to a known Shpres zone (longest word-boundary alias)."""
     normalized = " ".join(location_text.lower().strip().split())
     if not normalized:
         return None
-    for zone in KNOWN_ZONES:
-        for alias in zone["aliases"]:
-            if alias == normalized or alias in normalized:
-                return {
-                    "zone_id": zone["zone_id"],
-                    "location": zone["location"],
-                    "latitude": zone["latitude"],
-                    "longitude": zone["longitude"],
-                }
+    for alias, zone in _SORTED_ALIASES:
+        if re.search(rf"\b{re.escape(alias)}\b", normalized):
+            return {
+                "zone_id": zone["zone_id"],
+                "location": zone["location"],
+                "latitude": zone["latitude"],
+                "longitude": zone["longitude"],
+            }
     return None
 
 
@@ -99,18 +126,27 @@ def ingest_report_text(
 ) -> dict[str, Any]:
     """Extract, ground, validate, and persist a volunteer report message.
 
-    Unknown locations, Bedrock failures, invalid JSON, or ungrounded counts
-    are flagged ``needs_manual_review=True`` and are NOT persisted with invented
-    values.
+    Uses the deterministic rule-based parser when ``BEDROCK_ENABLED`` is false
+    (default). Never creates a Bedrock client while disabled. Unknown locations,
+    missing/ambiguous counts, or validation errors are flagged
+    ``needs_manual_review=True`` and are NOT persisted with invented values.
     """
-    extraction = extract_report(text, client=bedrock_client, config=config)
+    use_bedrock = _bedrock_enabled(config) or (bedrock_client is not None)
+    if use_bedrock:
+        extraction = extract_report(text, client=bedrock_client, config=config)
+        method = "bedrock"
+    else:
+        extraction = parse_report_rule_based(text)
+        method = "rule_based"
+
     if extraction["needs_manual_review"]:
         return {
             "status": "needs_manual_review",
+            "extraction_method": method,
             "needs_manual_review": True,
             "reason": extraction["reason"],
             "raw_text": text,
-            "extracted": None,
+            "extracted": extraction.get("extracted"),
             "token_usage": extraction["token_usage"],
         }
 
@@ -119,8 +155,9 @@ def ingest_report_text(
     if zone is None:
         return {
             "status": "needs_manual_review",
+            "extraction_method": method,
             "needs_manual_review": True,
-            "reason": f"unknown_location: '{extracted['location']}' is not in known zones.",
+            "reason": f"unknown_location: no known zone matched in message.",
             "raw_text": text,
             "extracted": extracted,
             "token_usage": extraction["token_usage"],
@@ -147,6 +184,7 @@ def ingest_report_text(
     except ValidationError as exc:
         return {
             "status": "needs_manual_review",
+            "extraction_method": method,
             "needs_manual_review": True,
             "reason": f"validation_failed: {exc}",
             "raw_text": text,
@@ -158,6 +196,7 @@ def ingest_report_text(
     saved = repo.add_report(report)
     return {
         "status": "accepted",
+        "extraction_method": method,
         "needs_manual_review": False,
         "report": saved.to_dict(),
         "token_usage": extraction["token_usage"],

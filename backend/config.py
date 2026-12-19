@@ -105,7 +105,9 @@ class Config:
     AWS_REGION: str = os.getenv("AWS_REGION", "ap-south-1")
     DYNAMODB_TABLE_PREFIX: str = os.getenv("DYNAMODB_TABLE_PREFIX", "shpres_")
 
-    # AWS Bedrock settings (small token limits enforced on every call).
+    # AWS Bedrock settings (disabled by default; not available on this account).
+    # Existing Bedrock code is kept for future use, tested with mocks only, NOT verified live.
+    BEDROCK_ENABLED: bool = _parse_bool(os.getenv("BEDROCK_ENABLED"), default=False)
     BEDROCK_MODEL_ID: str = os.getenv(
         "BEDROCK_MODEL_ID", "anthropic.claude-3-haiku-20240307-v1:0"
     )

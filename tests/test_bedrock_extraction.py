@@ -129,6 +129,7 @@ def test_post_api_reports_accepted_and_manual_review_mocked(tmp_path):
     class IsolatedCfg(TestingConfig):
         DATA_DIR = str(data_copy)
         REPOSITORY_BACKEND = "local"
+        BEDROCK_ENABLED = True
 
     app = create_app(IsolatedCfg)
     with app.test_client() as client:

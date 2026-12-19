@@ -1,54 +1,46 @@
-# Shpres
+# Shpres — Hands of God
 
-Shpres is an AI-powered winter outreach and shelter coordination platform built for Winter Hacks 2026. It helps outreach teams find vulnerable people on cold nights, forecast demand, prioritize hotspots, and route teams to shelters with available beds.
+**Shpres** is a winter outreach and shelter coordination decision-support prototype built for **Winter Hacks 2026**. It helps outreach coordinators combine cold-weather forecasts, volunteer sighting reports, demand forecasting, hotspot prioritization, and capacity-checked shelter dispatch — always with explicit human approval before teams move.
 
-> Note: No real outreach or shelter data is included. Any datasets placed under `data/synthetic/` are synthetic and must not be represented as real.
+> **Disclaimer:** Decision-support prototype, not an official emergency system. In an emergency call **112**.
+> All bundled datasets under `data/synthetic/` are **SYNTHETIC** (`"is_synthetic": true`) and must never be represented as real people or observations.
 
-## Local Setup (Phase 1)
+## Real AI/ML & Analytical Components
+1. **Poisson-Gamma Forecasting with Learning Loop** (`backend/ml/forecasting.py`, `backend/ml/evaluation.py`): Conjugate per-zone Poisson-Gamma model with Negative Binomial 80% prediction intervals (`scipy.stats.nbinom`), optional training-only `beta` estimation (`scipy.optimize`), and online observation updates persisting `forecast_error`.
+2. **DBSCAN Haversine Hotspot Clustering** (`backend/ml/clustering.py`): Pure NumPy haversine DBSCAN per outreach night (`18:00–08:00 Asia/Kolkata`) with median aggregation (never sums reports to avoid double-counting) and confidence labels.
+3. **Explainable Priority Scoring** (`backend/ml/priority.py`): `Priority = (C × P × V) / (1 + T_eff)` with configurable weights, travel-time cap, partial weight for unknown flags, vulnerability anti-burial rule, and `forecast_only` estimate hotspots for unreported zones.
+4. **Nearest-Neighbor Capacity-Constrained Routing Heuristic** (`backend/ml/routing.py`): Greedy heuristic (not globally optimal) preventing team over-allocation and shelter double-booking, supporting splitting, `unsheltered_remaining` gap reporting, explicit human approval (`proposed` → `approved`), and targeted rerouting when a shelter fills.
 
-1. Create and activate a virtual environment:
+## Non-AI Components (Honest Labelling)
+- **Volunteer Report Parsing** (`backend/services/report_parser.py`): Deterministic **rule-based** regex/keyword parser for English and Roman-script Hindi-English (Hinglish). Returns `extraction_method: "rule_based"` and flags missing/ambiguous counts or unknown zones as `needs_manual_review`. **Not an LLM.**
+- **Dispatch Briefings**: Fixed deterministic template with `source: "template"` (**not AI-generated**).
+- **Cold Severity Score** (`backend/ml/cold_severity.py`): Internal Shpres heuristic score in `[0, 1]`, **not** an official IMD cold-wave classification.
+- **Travel Times** (`backend/services/location_service.py`): Haversine distance × detour factor (`1.3`) ÷ average night speed (`20 km/h`) estimate, **not** live traffic navigation.
 
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   ```
+## AWS Bedrock Status
+**Bedrock is NOT available on this account and is disabled by default (`BEDROCK_ENABLED=false`).** Existing code in `backend/services/bedrock_service.py` is implemented and tested with mocks only — **NOT verified live**. See [`docs/aws_status.md`](docs/aws_status.md) and [`docs/architecture.md`](docs/architecture.md).
 
-2. Install dependencies:
+## Run Locally
 
-   ```powershell
-   pip install -r backend/requirements.txt
-   ```
+### 1. Backend (Flask API on port `5000`)
+```powershell
+.\venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+python -m backend.app
+```
+No AWS credentials are required. Verify: `curl http://127.0.0.1:5000/api/health`.
 
-3. (Optional) Copy the example environment file:
+### 2. Frontend (static files on port `8080`, zero build step)
+```powershell
+python -m http.server 8080 --bind 127.0.0.1 --directory frontend
+```
+Open `http://127.0.0.1:8080/index.html` (landing page) or `http://127.0.0.1:8080/dashboard.html` (all 7 dashboard views). Update `frontend/config.js` to point at API Gateway later.
 
-   ```powershell
-   Copy-Item backend\.env.example .env
-   ```
-
-   No AWS credentials are required to run the backend locally.
-
-4. Run the Flask server:
-
-   ```powershell
-   python -m backend.app
-   ```
-
-   The server starts at `http://127.0.0.1:5000` by default.
-
-5. Check the health endpoint:
-
-   ```powershell
-   curl http://127.0.0.1:5000/api/health
-   ```
-
-   Expected response:
-
-   ```json
-   {"status": "success", "project": "Shpres", "message": "Backend is running"}
-   ```
-
-6. Run tests:
-
-   ```powershell
-   pytest
-   ```
+### 3. Tests & Evaluations
+```powershell
+python -m pytest -q -s
+python data/synthetic/generate_synthetic_data.py
+python scripts/eval_parser.py
+python -m backend.ml.evaluation
+python -m backend.ml.simulation
+```

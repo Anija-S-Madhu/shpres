@@ -128,6 +128,17 @@ def extract_report(
     region = str(_resolve_setting(config, "AWS_REGION"))
     model_id = str(_resolve_setting(config, "BEDROCK_MODEL_ID"))
     max_tokens = int(_resolve_setting(config, "BEDROCK_MAX_TOKENS_EXTRACT"))
+    bedrock_enabled = bool(_resolve_setting(config, "BEDROCK_ENABLED"))
+    empty_usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+
+    if not bedrock_enabled and client is None:
+        return {
+            "status": "needs_manual_review",
+            "needs_manual_review": True,
+            "reason": "Bedrock is disabled (BEDROCK_ENABLED=false); no Bedrock call was made.",
+            "extracted": None,
+            "token_usage": empty_usage,
+        }
 
     system_prompt = (
         "You extract outreach shelter sighting reports written in English or Hindi-English (Hinglish). "
@@ -139,7 +150,6 @@ def extract_report(
     )
 
     bedrock_client = client or boto3.client("bedrock-runtime", region_name=region)
-    empty_usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
 
     logger.info(
         "AWS Bedrock Converse call op=extract_report model=%s region=%s max_tokens=%d",
@@ -272,7 +282,16 @@ def generate_briefing(
     region = str(_resolve_setting(config, "AWS_REGION"))
     model_id = str(_resolve_setting(config, "BEDROCK_MODEL_ID"))
     max_tokens = int(_resolve_setting(config, "BEDROCK_MAX_TOKENS_BRIEFING"))
+    bedrock_enabled = bool(_resolve_setting(config, "BEDROCK_ENABLED"))
     empty_usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+
+    if not bedrock_enabled and client is None:
+        return {
+            "text": render_briefing_template(assignment),
+            "source": "template",
+            "fallback_reason": "bedrock_disabled",
+            "token_usage": empty_usage,
+        }
 
     allowed = _collect_allowed_numbers(assignment)
     hs_loc = assignment.get("hotspot_location") or {}

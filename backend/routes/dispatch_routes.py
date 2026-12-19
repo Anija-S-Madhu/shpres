@@ -125,19 +125,16 @@ def create_plan():
     plan["human_approval_required"] = True
 
     # Attach at most ONE briefing for the lead assignment (no per-assignment loop).
+    # When BEDROCK_ENABLED is false, always use the fixed template (no Bedrock client created).
     if plan["assignments"]:
         lead = plan["assignments"][0]
-        use_bedrock = (
-            current_app.config.get("REPOSITORY_BACKEND") == "dynamodb"
-            or bool(body.get("include_briefing", False))
-        )
-        if use_bedrock:
+        if bool(current_app.config.get("BEDROCK_ENABLED", False)):
             plan["briefing"] = generate_briefing(lead, config=current_app.config)
         else:
             plan["briefing"] = {
                 "text": render_briefing_template(lead),
                 "source": "template",
-                "fallback_reason": "local_mode_template",
+                "fallback_reason": "bedrock_disabled",
                 "token_usage": {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0},
             }
     else:

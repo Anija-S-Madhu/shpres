@@ -24,8 +24,8 @@ const VIEW_META = {
     subtitle: "Projected Delhi hotspots and shelters (no external map tiles)",
   },
   insights: {
-    title: "AI insights",
-    subtitle: "Volunteer free-text report extraction via AWS Bedrock",
+    title: "Report intake",
+    subtitle: "Volunteer free-text report parsing (rule-based; not AI-generated)",
   },
   priority: {
     title: "Priority queue",
