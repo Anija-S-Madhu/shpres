@@ -23,6 +23,8 @@ This document states **exactly** what has been verified live versus tested with 
 | **Amazon S3 Static Hosting (`shpres-frontend-fa6a34fa`)** | **Verified live (HTTP checks; browser screenshots blocked)** | Hosts only the 18 files from `/frontend` (no `.env`, `data/`, `scripts/`, `backend/`, `tests/`, or `docs/`). Public read (`s3:GetObject`) enabled for this bucket only with Block Public Access disabled solely on this bucket. Deployed `config.js` is generated at upload time with the API Gateway URL; repo's local `frontend/config.js` remains `http://127.0.0.1:5000`. All four probed URLs (`index.html`, `dashboard.html`, `assets/hands.png`, `config.js`) returned HTTP `200` via Python HTTP client. Headless Chrome screenshots of the S3 URL could **not** be captured because Chrome returned `net::ERR_BLOCKED_BY_CLIENT` on the plain-HTTP `s3-website` URL (while `https://.../api/health` and `http://127.0.0.1:8080/index.html` loaded `200` in the same browser). |
 | **Amazon Bedrock (Extraction & Briefings)** | Implemented, tested with mocks only, **NOT verified live** | Bedrock is **not available on this account** and is disabled via `BEDROCK_ENABLED=false`. No Bedrock client is instantiated and no Bedrock call is made while disabled. |
 | **Amazon Location Service** | Placeholder only | `AmazonLocationTravelTime` raises `NotImplementedError`. |
+| **Amazon EventBridge** | Not implemented | Not created or wired into Shpres. |
+| **Amazon SNS** | Not implemented | Not created or wired into Shpres. |
 
 ## Deployed Architecture (`ap-south-1`)
 
