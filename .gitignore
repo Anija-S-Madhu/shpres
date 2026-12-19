@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 data/dispatch_plan.json
 build/
+*.zip
+frontend/config.deployed.js
+frontend/config.*.js
