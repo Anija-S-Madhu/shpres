@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, current_app, jsonify, request
 
-from backend.database.repositories import LocalJSONRepository
+from backend.database.repositories import get_repository
 from backend.ml.cold_severity import calculate_cold_severity, classify_alert
 from backend.ml.forecasting import PoissonGammaForecaster
 from backend.services.weather_service import fetch_weather_forecast
@@ -71,7 +71,7 @@ def get_forecast():
             exc.status_code,
         )
 
-    repo = LocalJSONRepository()
+    repo = get_repository(current_app.config)
     logs = repo.list_nightly_logs()
     forecaster = PoissonGammaForecaster(repository=repo, config=current_app.config)
     forecaster.fit(logs)

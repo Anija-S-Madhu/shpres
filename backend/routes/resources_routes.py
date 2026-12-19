@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, current_app, jsonify, request
 
-from backend.database.repositories import LocalJSONRepository
+from backend.database.repositories import DataRepository, get_repository
 from backend.utils.exceptions import (
     InsufficientCapacityError,
     NotFoundError,
@@ -14,8 +14,8 @@ from backend.utils.exceptions import (
 resources_bp = Blueprint("resources", __name__)
 
 
-def _get_repo() -> LocalJSONRepository:
-    return LocalJSONRepository(data_dir=current_app.config["DATA_DIR"])
+def _get_repo() -> DataRepository:
+    return get_repository(current_app.config)
 
 
 @resources_bp.get("/api/shelters")

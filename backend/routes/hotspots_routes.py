@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, current_app, jsonify, request
 
-from backend.database.repositories import LocalJSONRepository
+from backend.database.repositories import get_repository
 from backend.ml.clustering import assign_night_key, cluster_reports
 from backend.utils.exceptions import ValidationError
 
@@ -39,7 +39,7 @@ def get_hotspots():
     except ValidationError as exc:
         return jsonify({"status": "error", "error": "Bad Request", "message": str(exc)}), 400
 
-    repo = LocalJSONRepository()
+    repo = get_repository(current_app.config)
     reports = repo.list_reports()
     if not reports:
         return (

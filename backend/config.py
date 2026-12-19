@@ -126,6 +126,8 @@ class TestingConfig(Config):
 
     TESTING: bool = True
     DEBUG: bool = False
+    REPOSITORY_BACKEND: str = "local"
+    BEDROCK_ENABLED: bool = False
 
 
 class ProductionConfig(Config):

@@ -11,7 +11,7 @@ from typing import Any
 from flask import Blueprint, current_app, jsonify, request
 
 from backend.database.models import Team
-from backend.database.repositories import LocalJSONRepository
+from backend.database.repositories import DataRepository, get_repository
 from backend.ml.clustering import assign_night_key, cluster_reports
 from backend.ml.cold_severity import calculate_cold_severity
 from backend.ml.evaluation import rolling_backtest
@@ -26,8 +26,8 @@ from backend.utils.exceptions import ValidationError, WeatherServiceError
 dispatch_bp = Blueprint("dispatch", __name__)
 
 
-def _get_repo() -> LocalJSONRepository:
-    return LocalJSONRepository(data_dir=current_app.config["DATA_DIR"])
+def _get_repo() -> DataRepository:
+    return get_repository(current_app.config)
 
 
 def _plan_path() -> Path:
