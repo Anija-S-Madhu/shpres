@@ -97,7 +97,7 @@ export function renderPriority(container, state) {
   container.innerHTML = `
     <div class="glass-panel note-banner">
       <strong>Travel time note:</strong>
-      Travel time is a default estimate here; real travel times appear in the dispatch plan.
+      Travel time is a default estimate here; haversine travel-time estimates appear in the dispatch plan.
       ${
         simulate
           ? ` &nbsp;<span class="badge badge-simulated">SIMULATED SCENARIO (${escapeHtml(simTemp)}°C)</span>`
